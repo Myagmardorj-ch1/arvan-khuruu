@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Арван хуруу — монгол кирилл бичгээр 10 хуруугаар шивж сурах</title>
+<title>Солонго-д зориулав — 10 хуруугаар шивж сурах</title>
 <meta name="description" content="Монгол кирилл үсгээр гараа харалгүй, 10 хуруугаар шивж сурах үнэгүй дасгал. Бүртгэл, зар байхгүй.">
 <meta name="theme-color" content="#0b1f4b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f4b'/%3E%3Crect x='10' y='34' width='12' height='12' rx='3' fill='%23f3eedf'/%3E%3Crect x='26' y='34' width='12' height='12' rx='3' fill='%23da2032'/%3E%3Crect x='42' y='34' width='12' height='12' rx='3' fill='%23f3eedf'/%3E%3Crect x='18' y='18' width='12' height='12' rx='3' fill='%23f3eedf'/%3E%3Crect x='34' y='18' width='12' height='12' rx='3' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.2s-7.6-4.7-10.1-9.4C.2 8.3 2.2 3.8 6.4 3.8c2.3 0 3.8 1.3 4.8 2.7l.8 1.1.8-1.1c1-1.4 2.5-2.7 4.8-2.7 4.2 0 6.2 4.5 4.5 8-2.5 4.7-10.1 9.4-10.1 9.4z' fill='%23da2032'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
@@ -44,10 +44,18 @@ button{cursor:pointer}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:auto}
-.brand-mark{display:grid;grid-template-columns:repeat(3,9px);gap:3px}
-.brand-mark i{width:9px;height:9px;border-radius:2px;background:var(--ink)}
-.brand-mark i:nth-child(5){background:var(--red)}
-.brand-mark i:nth-child(1),.brand-mark i:nth-child(3){opacity:0}
+.heart{width:26px;height:26px;display:block;flex:none}
+.locked .top,.locked main,.locked footer{display:none}
+.login{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px}
+.locked .login{display:flex}
+.login-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 26px;width:100%;max-width:360px;text-align:center}
+.login-card .heart{width:58px;height:58px;margin:0 auto}
+.login-card h1{font-size:1.6rem;margin:12px 0 4px}
+.field{display:block;text-align:left;margin-top:14px;font-size:.9rem;color:var(--ink-soft)}
+.field input{display:block;width:100%;margin-top:6px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:1rem;color:var(--ink)}
+.login-err{color:#ff8a95;min-height:22px;margin:10px 0 2px;font-size:.92rem}
+.login-card .btn{width:100%;height:46px}
+.stat.love .v{color:#ff6b7c}
 .brand b{font-size:1.2rem;letter-spacing:.01em}
 .tools{display:flex;align-items:center;gap:8px}
 .switch{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink-soft);cursor:pointer;user-select:none}
@@ -62,14 +70,15 @@ nav.tabs button{flex:1 1 0;min-width:0;border:0;background:none;padding:10px 4px
 nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
 nav.tabs button:hover{color:var(--ink)}
 nav.tabs .short{display:none}
-@media (max-width:480px){nav.tabs .short{display:inline}nav.tabs .long{display:none}}
+@media (max-width:480px){nav.tabs .short{display:inline}nav.tabs .long{display:none}nav.tabs button{font-size:.86rem;padding:10px 1px}}
 @media (min-width:900px){
   nav.tabs{order:0;width:auto;flex:0 1 auto}
   nav.tabs button{flex:0 0 auto;padding:18px 12px 15px}
   .brand{margin-right:12px}
   .tools{margin-left:auto}
 }
-@media (max-width:420px){.switch span{display:none}}
+@media (max-width:1240px){.switch span{display:none}}
+@media (max-width:480px){.top .wrap{gap:8px}.brand{gap:7px}.brand b{font-size:1.02rem}.tools{gap:6px}.icon-btn{width:34px;height:34px}.heart{width:22px;height:22px}}
 
 main{padding:18px 0 40px}
 .view{display:none}
@@ -239,12 +248,23 @@ footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:.88rem;
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="login" id="login">
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s-7.6-4.7-10.1-9.4C.2 8.3 2.2 3.8 6.4 3.8c2.3 0 3.8 1.3 4.8 2.7l.8 1.1.8-1.1c1-1.4 2.5-2.7 4.8-2.7 4.2 0 6.2 4.5 4.5 8-2.5 4.7-10.1 9.4-10.1 9.4z" fill="#da2032"/></svg>
+    <h1>Солонго-д зориулав</h1>
+    <p class="muted" style="margin:0">10 хуруугаар шивж сурах дасгал</p>
+    <label class="field">Нэр<input id="loginName" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+    <label class="field">Нууц үг<input id="loginPass" name="password" type="password" autocomplete="current-password" inputmode="numeric" required></label>
+    <p class="login-err" id="loginErr" role="alert"></p>
+    <button class="btn primary" type="submit">Нэвтрэх</button>
+  </form>
+</div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#dasgal" aria-label="Арван хуруу — нүүр">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <b>Арван хуруу</b>
+    <a class="brand" href="#dasgal" aria-label="Солонго-д зориулав — нүүр">
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s-7.6-4.7-10.1-9.4C.2 8.3 2.2 3.8 6.4 3.8c2.3 0 3.8 1.3 4.8 2.7l.8 1.1.8-1.1c1-1.4 2.5-2.7 4.8-2.7 4.2 0 6.2 4.5 4.5 8-2.5 4.7-10.1 9.4-10.1 9.4z" fill="#da2032"/></svg>
+      <b>Солонго-д зориулав</b>
     </a>
     <nav class="tabs" role="tablist" aria-label="Хэсгүүд">
       <button role="tab" data-view="practice" aria-selected="true">Дасгал</button>
@@ -252,11 +272,13 @@ footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:.88rem;
       <button role="tab" data-view="free" aria-selected="false"><span class="long">Чөлөөт бичих</span><span class="short">Чөлөөт</span></button>
       <button role="tab" data-view="progress" aria-selected="false">Явц</button>
       <button role="tab" data-view="guide" aria-selected="false">Заавар</button>
+      <button role="tab" data-view="love" aria-selected="false"><span class="long">Хайрын дасгал</span><span class="short">Хайр</span></button>
     </nav>
     <div class="tools">
       <label class="switch" title="Англи (латин) гарын товчийг монгол үсэг болгож буулгана. Компьютертаа монгол гар суулгасан бол унтрааж болно.">
         <input type="checkbox" id="mapToggle"><span>Латин гарыг монгол болгох</span>
       </label>
+ <button class="icon-btn" id="logoutBtn" aria-label="Гарах" title="Гарах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
       <button class="icon-btn" id="themeBtn" aria-label="Гэрэл, харанхуй горим солих" title="Гэрэл, харанхуй горим солих"></button>
     </div>
   </div>
@@ -367,7 +389,7 @@ footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:.88rem;
   <section class="view" id="view-progress" aria-label="Явц">
     <div class="bar"><h2 style="margin-right:auto">Таны явц</h2><button class="btn primary" id="continueBtn">Дасгалаа үргэлжлүүлэх</button></div>
     <div class="cards">
-      <div class="stat"><div class="v" id="sDone">0</div><div class="l">дууссан хичээл</div></div>
+      <div class="stat"><div class="v" id="sDone">0</div><div class="l" id="sDoneL">дууссан хичээл</div></div>
       <div class="stat"><div class="v" id="sBest">0</div><div class="l">шилдэг хурд, үг/мин</div></div>
       <div class="stat"><div class="v" id="sAcc">–</div><div class="l">дундаж зөв (сүүлийн 10)</div></div>
       <div class="stat"><div class="v" id="sTime">0 мин</div><div class="l">нийт дасгал хийсэн</div></div>
@@ -385,6 +407,12 @@ footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:.88rem;
     <div class="panel">
       <h3>Хичээлүүд</h3>
       <div class="lesson-grid" id="lessonGrid"></div>
+    </div>
+    <div class="panel">
+      <h3>Сессүүд</h3>
+      <p class="muted" id="sessNote" style="margin-top:0"></p>
+      <div id="sessList"></div>
+      <div style="margin-top:12px"><button class="btn primary" id="newSessBtn" hidden>Шинэ сесс эхлүүлэх</button></div>
     </div>
     <button class="btn" id="resetBtn">Явцыг бүхэлд нь устгах</button>
   </section>
@@ -438,10 +466,33 @@ footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:.88rem;
       <p>Товчлол: <b>Esc</b> дарвал дахин эхэлнэ. Хичээл дуусахад <b>Enter</b> дарвал дараагийн хичээл рүү шилжинэ.</p>
     </section>
   </section>
+
+  <!-- ============ ХАЙРЫН ДАСГАЛ ============ -->
+  <section class="view" id="view-love" aria-label="Хайрын дасгал">
+    <div class="bar"><h2 style="margin-right:auto">Хайрын дасгал</h2><button class="btn" id="restartLove" title="Esc">Дахин эхлэх</button></div>
+    <p class="muted" style="margin:0 0 10px">Энэ өгүүлбэрийг дахин дахин бичээрэй. Нэг удаад 8 удаа бичнэ.</p>
+    <div class="stats">
+      <div class="stat"><div class="v" id="lWpm">0</div><div class="l">үг/мин</div></div>
+      <div class="stat"><div class="v" id="lAcc">100%</div><div class="l">зөв</div></div>
+      <div class="stat"><div class="v" id="lNow">0/8</div><div class="l">энэ удаа</div></div>
+      <div class="stat love"><div class="v" id="lTotal">0</div><div class="l">нийт бичсэн</div></div>
+    </div>
+    <div class="typebox" id="lBox">
+      <div class="text" aria-live="off"></div>
+      <textarea class="cap" aria-label="Шивэх талбар" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="focus-hint">Энд дарж шивж эхэлнэ үү</div>
+      <div class="result" role="dialog" aria-live="polite"></div>
+    </div>
+    <div class="hint" id="lHint"></div>
+    <div class="kb-wrap">
+      <div class="kb" id="lKb"></div>
+      <div class="hands" id="lHands"></div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">Бүртгэл, төлбөр, зар сурталчилгаа байхгүй. Таны явц зөвхөн энэ төхөөрөмжийн хөтөч дотор хадгалагдана.</div>
+  <div class="wrap">Солонго-д зориулав. Явц таны бүртгэлд, энэ төхөөрөмжийн хөтөч дотор хадгалагдана.</div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -459,8 +510,44 @@ const LS = {
 };
 const settings = Object.assign({ theme: 'dark', map: true, stop: false, lesson: null, dur: 60, src: 'words', custom: '', fs: 20, testHint: true }, LS.get('ah_settings', {}));
 const saveSettings = () => LS.set('ah_settings', settings);
-const progress = Object.assign({ lessons: {}, history: [], keys: {}, time: 0 }, LS.get('ah_progress', {}));
-const saveProgress = () => LS.set('ah_progress', progress);
+
+/* =================== Нэвтрэх =================== */
+// Бүртгүүлэх боломжгүй, ганц бүртгэлтэй. Нууц үгийг шууд биш, SHA-256 хэшээр нь харьцуулна.
+const ACCOUNTS = { solongo: { name: 'Solongo', hash: 'ce350973b81ba3060d85d290605d0f8574c9c0bee100e3b765242a37f3fd137d' } };
+const USER_ALIASES = { 'солонго': 'solongo' };
+document.documentElement.dataset.theme = settings.theme;
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function setupLogin() {
+  document.body.classList.add('locked');
+  const name = $('#loginName'), pass = $('#loginPass'), err = $('#loginErr');
+  name.focus();
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const raw = name.value.trim().toLowerCase();
+    const id = USER_ALIASES[raw] || raw;
+    const acc = ACCOUNTS[id];
+    let ok = false;
+    try { ok = !!acc && (await sha256('arvan-khuruu:' + pass.value)) === acc.hash; } catch (ex) { ok = false; }
+    if (ok) { LS.set('ah_user', id); location.reload(); return; }
+    err.textContent = 'Нэр эсвэл нууц үг буруу байна.';
+    pass.select();
+  });
+}
+const USER = LS.get('ah_user', null);
+if (!USER || !ACCOUNTS[USER]) { setupLogin(); return; }
+document.body.classList.remove('locked');
+const K = n => 'ah_' + USER + '_' + n;
+if (localStorage.getItem(K('progress')) == null) {
+  ['progress', 'session', 'free', 'free_undo'].forEach(n => {
+    const v = localStorage.getItem('ah_' + n);
+    if (v != null) { localStorage.setItem(K(n), v); localStorage.removeItem('ah_' + n); }
+  });
+}
+const progress = Object.assign({ lessons: {}, history: [], keys: {}, time: 0, sessions: [], sessionStart: null, sessionTime0: 0, archived: false, love: 0, lessonId: null }, LS.get(K('progress'), {}));
+const saveProgress = () => LS.set(K('progress'), progress);
 
 /* =================== Гарын байрлал (ФЦУЖЭН) =================== */
 const LAYOUT = {
@@ -947,7 +1034,7 @@ function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); 
 const fmt = n => Math.round(n);
 function addHistory(entry) {
   progress.history.push(entry);
-  if (progress.history.length > 300) progress.history.splice(0, progress.history.length - 300);
+  if (progress.history.length > 1500) progress.history.splice(0, progress.history.length - 1500);
 }
 
 /* =================== Сэдэв ба буулгалт =================== */
@@ -986,15 +1073,15 @@ P.typer = new Typer($('#pBox'), {
     queueSession();
   },
   onRestart: () => startLesson(P.idx),
-  onEnter: () => { if (P.lastPass && !P.weak && P.idx < LESSONS.length - 1) startLesson(P.idx + 1); else startLesson(P.idx); },
+  onEnter: () => { if (P.lastArchived) { newSession(); return; } if (P.lastPass && !P.weak && P.idx < LESSONS.length - 1) startLesson(P.idx + 1); else startLesson(P.idx); },
   onDone: t => lessonDone(t)
 });
 var sessT; // var: Typer-ийн constructor эрт дууддаг
 function saveSession() {
   clearTimeout(sessT);
   const t = P.typer;
-  if (!t || P.weak || t.done || t.pos === 0) { LS.del('ah_session'); return; }
-  LS.set('ah_session', Object.assign({ id: LESSONS[P.idx].id }, t.snapshot()));
+  if (!t || P.weak || t.done || t.pos === 0) { LS.del(K('session')); return; }
+  LS.set(K('session'), Object.assign({ id: LESSONS[P.idx].id }, t.snapshot()));
 }
 function queueSession() { clearTimeout(sessT); sessT = setTimeout(saveSession, 400); }
 let vShift = false;
@@ -1053,7 +1140,7 @@ function renderLessonInfo(L) {
 function startLesson(i) {
   P.weak = null;
   P.idx = Math.max(0, Math.min(LESSONS.length - 1, i));
-  settings.lessonId = LESSONS[P.idx].id; saveSettings();
+  progress.lessonId = LESSONS[P.idx].id; saveProgress();
   const L = LESSONS[P.idx];
   fillLessonSelect();
   renderLessonInfo(L);
@@ -1074,13 +1161,34 @@ function startWeak() {
   refocus();
   return true;
 }
+function archiveSession() {
+  const start = progress.sessionStart || Date.now();
+  const hs = progress.history.filter(h => h.k === 'l' && h.d >= start);
+  const avg = f => hs.length ? hs.reduce((sum, h) => sum + h[f], 0) / hs.length : 0;
+  const rec = { n: progress.sessions.length + 1, start, end: Date.now(), w: +avg('w').toFixed(1), a: +avg('a').toFixed(1),
+    best: hs.length ? Math.max(...hs.map(h => h.w)) : 0, time: Math.max(0, progress.time - (progress.sessionTime0 || 0)) };
+  progress.sessions.push(rec);
+  progress.archived = true;
+  return rec;
+}
+function newSession() {
+  Object.assign(progress, { lessons: {}, archived: false, sessionStart: null, sessionTime0: progress.time, lessonId: null });
+  P.lastArchived = false;
+  LS.del(K('session'));
+  saveProgress();
+  P.weak = null;
+  if (current !== 'practice') go('practice');
+  startLesson(0);
+  toast(`${progress.sessions.length + 1}-р сесс эхэллээ. Амжилт!`);
+}
 function lessonDone(t) {
   const ms = t.elapsed(), wpm = t.wpm(ms), acc = t.acc();
   const pass = acc >= 90;
   P.lastPass = pass;
-  LS.del('ah_session');
+  LS.del(K('session'));
   progress.time += ms;
   const L = P.weak || LESSONS[P.idx];
+  if (!progress.sessionStart) progress.sessionStart = Date.now() - ms;
   addHistory({ d: Date.now(), k: 'l', w: +wpm.toFixed(1), a: +acc.toFixed(1), n: P.weak ? 'Сул үсгийн давтлага' : L.title });
   let newly = false;
   if (pass && !P.weak) {
@@ -1088,8 +1196,23 @@ function lessonDone(t) {
     newly = !prev;
     progress.lessons[L.id] = { w: Math.max(prev ? prev.w : 0, +wpm.toFixed(1)), a: Math.max(prev ? prev.a : 0, +acc.toFixed(1)), n: (prev ? prev.n : 0) + 1 };
   }
+  const rec = (pass && !P.weak && !progress.archived && LESSONS.every(x => progress.lessons[x.id])) ? archiveSession() : null;
+  P.lastArchived = !!rec;
   saveProgress();
   fillLessonSelect();
+  if (rec) {
+    t.showResult(`<div class="res-card pass">
+      <h3>Бүх ${LESSONS.length} хичээл дууслаа!</h3>
+      <div class="res-nums">
+        <div><b>${rec.n}</b><span>сесс</span></div>
+        <div><b>${fmt(rec.w)}</b><span>дундаж үг/мин</span></div>
+        <div><b>${fmt(rec.a)}%</b><span>дундаж зөв</span></div>
+      </div>
+      <p>${rec.n}-р сесс хадгалагдлаа. Дараагийн сесс 1-р хичээлээс шинээр эхэлнэ.</p>
+      <div class="res-btns"><button class="btn primary" data-act="newsession">Шинэ сесс эхлүүлэх (Enter)</button></div></div>`);
+    highlightNext(pKb, null); $('#pHint').innerHTML = ''; P.typer.focus();
+    return;
+  }
   const hasNext = !P.weak && P.idx < LESSONS.length - 1;
   const title = pass ? (P.weak ? 'Давтлага дууслаа' : 'Хичээл дууслаа') : 'Зөв бичилт 90%-иас доош байна';
   const msg = pass
@@ -1115,7 +1238,8 @@ function lessonDone(t) {
 $('#pBox .result').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]');
   if (!b) return;
-  if (b.dataset.act === 'next') startLesson(P.idx + 1);
+  if (b.dataset.act === 'newsession') newSession();
+  else if (b.dataset.act === 'next') startLesson(P.idx + 1);
   else P.weak ? startWeak() : startLesson(P.idx);
 });
 
@@ -1217,7 +1341,7 @@ testHintToggle.addEventListener('change', () => { settings.testHint = testHintTo
 
 /* =================== Чөлөөт бичих =================== */
 const freeText = $('#freeText');
-freeText.value = LS.get('ah_free', '');
+freeText.value = LS.get(K('free'), '');
 let saveT;
 function freeCounts() {
   const v = freeText.value;
@@ -1225,12 +1349,12 @@ function freeCounts() {
   $('#fChars').textContent = [...v].length;
 }
 function freeSave() {
-  LS.set('ah_free', freeText.value);
+  LS.set(K('free'), freeText.value);
   const d = new Date();
   $('#fSaved').textContent = 'Хадгалсан ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
 freeText.addEventListener('input', () => { freeCounts(); clearTimeout(saveT); saveT = setTimeout(freeSave, 300); });
-window.addEventListener('pagehide', () => { LS.set('ah_free', freeText.value); saveProgress(); saveSession(); });
+window.addEventListener('pagehide', () => { LS.set(K('free'), freeText.value); saveProgress(); saveSession(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { saveProgress(); saveSession(); } });
 function insertText(ta, s) {
   ta.focus();
@@ -1253,18 +1377,18 @@ $('#fsDown').addEventListener('click', () => { settings.fs = Math.max(14, settin
 $('#fsUp').addEventListener('click', () => { settings.fs = Math.min(44, settings.fs + 2); saveSettings(); applyFs(); });
 applyFs();
 const undoBtn = $('#undoBtn');
-undoBtn.disabled = LS.get('ah_free_undo', null) == null;
+undoBtn.disabled = LS.get(K('free_undo'), null) == null;
 $('#clearBtn').addEventListener('click', () => {
   if (!freeText.value) { toast('Цэвэрлэх текст алга'); return; }
-  LS.set('ah_free_undo', freeText.value);
+  LS.set(K('free_undo'), freeText.value);
   freeText.value = ''; freeCounts(); freeSave();
   undoBtn.disabled = false;
   toast('Цэвэрлэлээ. «Буцаах» дарж сэргээнэ.');
 });
 undoBtn.addEventListener('click', () => {
-  const u = LS.get('ah_free_undo', null);
+  const u = LS.get(K('free_undo'), null);
   if (u == null) return;
-  freeText.value = u; LS.del('ah_free_undo'); undoBtn.disabled = true;
+  freeText.value = u; LS.del(K('free_undo')); undoBtn.disabled = true;
   freeCounts(); freeSave(); toast('Текстийг сэргээлээ');
 });
 $('#copyBtn').addEventListener('click', async () => {
@@ -1293,6 +1417,17 @@ function weakLetters(n) {
 function renderProgress() {
   const doneCount = LESSONS.filter(L => progress.lessons[L.id]).length;
   $('#sDone').textContent = doneCount + '/' + LESSONS.length;
+  const curN = progress.sessions.length + (progress.archived ? 0 : 1);
+  $('#sDoneL').textContent = progress.archived ? 'дууссан хичээл' : `дууссан хичээл, ${curN}-р сесс`;
+  $('#sessNote').textContent = progress.archived
+    ? `${progress.sessions.length}-р сесс дууслаа. Шинэ сесс эхлүүлэхэд бүх хичээл 0-ээс эхэлнэ.`
+    : `Одоо ${curN}-р сесс явагдаж байна. ${LESSONS.length} хичээл бүгд дуусахад сесс хадгалагдаж, дараагийн сесс 0-ээс эхэлнэ.`;
+  $('#newSessBtn').hidden = !progress.archived;
+  const dfmt = ms => { const d = new Date(ms); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); };
+  $('#sessList').innerHTML = progress.sessions.length
+    ? '<table class="ftable"><tr><th>Сесс</th><th>Огноо</th><th>Дундаж хурд</th><th>Дундаж зөв</th><th>Шилдэг</th><th>Хугацаа</th></tr>' +
+      progress.sessions.slice().reverse().map(x => `<tr><td>${x.n}-р сесс</td><td>${dfmt(x.start)} – ${dfmt(x.end)}</td><td>${fmt(x.w)} үг/мин</td><td>${fmt(x.a)}%</td><td>${fmt(x.best)}</td><td>${Math.round(x.time / 60000)} мин</td></tr>`).join('') + '</table>'
+    : '<div class="empty">Дууссан сесс одоогоор алга.</div>';
   const hist = progress.history;
   $('#sBest').textContent = hist.length ? fmt(Math.max(...hist.map(h => h.w))) : 0;
   const last = hist.slice(-10);
@@ -1342,10 +1477,16 @@ $('#lessonGrid').addEventListener('click', e => {
   go('practice'); startLesson(+b.dataset.i);
 });
 $('#continueBtn').addEventListener('click', () => go('practice'));
+$('#newSessBtn').addEventListener('click', newSession);
+$('#logoutBtn').addEventListener('click', () => {
+  saveProgress(); saveSession(); LS.set(K('free'), freeText.value);
+  LS.del('ah_user'); location.reload();
+});
 $('#weakBtn').addEventListener('click', () => { go('practice'); startWeak(); });
 $('#resetBtn').addEventListener('click', () => {
-  if (!confirm('Бүх хичээлийн явц, график, алдааны бүртгэлийг устгах уу? Энэ үйлдлийг буцаах боломжгүй. Чөлөөт бичих текст хэвээр үлдэнэ.')) return;
-  progress.lessons = {}; progress.history = []; progress.keys = {}; progress.time = 0;
+  if (!confirm('Бүх хичээлийн явц, сессүүд, график, алдааны бүртгэл, хайрын дасгалын тоог устгах уу? Энэ үйлдлийг буцаах боломжгүй. Чөлөөт бичих текст хэвээр үлдэнэ.')) return;
+  Object.assign(progress, { lessons: {}, history: [], keys: {}, time: 0, sessions: [], sessionStart: null, sessionTime0: 0, archived: false, love: 0, lessonId: null });
+  LS.del(K('session')); $('#lTotal').textContent = 0;
   saveProgress(); renderProgress(); fillLessonSelect(); toast('Явцыг устгалаа');
 });
 
@@ -1362,8 +1503,52 @@ const gKb = buildKeyboard($('#gKb'), $('#gHands'));
   $('#fingerTable').innerHTML = '<tr><th>Хуруу</th><th>Товч</th></tr>' + rows.join('');
 }
 
+/* =================== Хайрын дасгал =================== */
+const LOVE = 'Би мийгаад хайртай. Мийгаа надад хайртай.';
+const LOVE_REPS = 8;
+const lKb = buildKeyboard($('#lKb'), $('#lHands'), { onPress: code => virtualPress(LV.typer, code) });
+const LV = {};
+LV.typer = new Typer($('#lBox'), {
+  stop: () => settings.stop,
+  onKey: (code, ok) => flashKey(lKb, code, ok),
+  onUpdate: t => {
+    $('#lWpm').textContent = fmt(t.wpm());
+    $('#lAcc').textContent = fmt(t.acc()) + '%';
+    const done = !t.text.length ? 0 : t.pos >= t.text.length ? LOVE_REPS : Math.floor((t.pos + 1) / (LOVE.length + 1));
+    $('#lNow').textContent = done + '/' + LOVE_REPS;
+    $('#lTotal').textContent = progress.love + done;
+    const ch = t.expected();
+    highlightNext(lKb, ch);
+    $('#lHint').innerHTML = hintHTML(ch);
+  },
+  onRestart: () => startLove(),
+  onEnter: () => startLove(),
+  onDone: t => loveDone(t)
+});
+function startLove() { LV.typer.load(Array(LOVE_REPS).fill(LOVE).join(' ')); refocus(); }
+function loveDone(t) {
+  const ms = t.elapsed(), wpm = t.wpm(ms), acc = t.acc();
+  progress.love += LOVE_REPS;
+  progress.time += ms;
+  saveProgress();
+  $('#lTotal').textContent = progress.love;
+  t.showResult(`<div class="res-card pass">
+    <h3>♥ ${LOVE_REPS} удаа бичлээ</h3>
+    <div class="res-nums">
+      <div><b>${fmt(wpm)}</b><span>үг/мин</span></div>
+      <div><b>${acc.toFixed(1)}%</b><span>зөв</span></div>
+      <div><b>${progress.love}</b><span>нийт бичсэн</span></div>
+    </div>
+    <div class="res-btns"><button class="btn primary" data-act="again">Дахин бичих (Enter)</button></div></div>`);
+  highlightNext(lKb, null);
+  $('#lHint').innerHTML = '';
+  t.focus();
+}
+$('#lBox .result').addEventListener('click', e => { if (e.target.closest('button[data-act]')) startLove(); });
+$('#restartLove').addEventListener('click', startLove);
+
 /* =================== Чиглүүлэлт =================== */
-const HASH = { practice: 'dasgal', test: 'test', free: 'chuluut', progress: 'yavts', guide: 'zaavar' };
+const HASH = { practice: 'dasgal', test: 'test', free: 'chuluut', progress: 'yavts', guide: 'zaavar', love: 'khair' };
 const HASH_R = Object.fromEntries(Object.entries(HASH).map(([a, b]) => [b, a]));
 let current = 'practice';
 function go(view, fromHash) {
@@ -1379,13 +1564,13 @@ function go(view, fromHash) {
 }
 $$('nav.tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
 window.addEventListener('hashchange', () => go(HASH_R[location.hash.slice(1)] || 'practice', true));
-function activeTyper() { return current === 'practice' ? P.typer : current === 'test' ? T.typer : null; }
+function activeTyper() { return current === 'practice' ? P.typer : current === 'test' ? T.typer : current === 'love' ? LV.typer : null; }
 function refocus() {
   const t = activeTyper();
   if (t && !matchMedia('(hover: none)').matches) setTimeout(() => t.focus(), 0);
 }
 function refreshHints() {
-  P.typer.o.onUpdate(P.typer); T.typer.o.onUpdate(T.typer);
+  P.typer.o.onUpdate(P.typer); T.typer.o.onUpdate(T.typer); LV.typer.o.onUpdate(LV.typer);
   if (!P.weak) renderLessonInfo(LESSONS[P.idx]); else renderLessonInfo(P.weak);
 }
 document.addEventListener('keydown', e => {
@@ -1402,14 +1587,14 @@ document.addEventListener('keydown', e => {
 
 /* =================== Эхлүүлэх =================== */
 {
-  const snap = LS.get('ah_session', null);
+  const snap = LS.get(K('session'), null);
   const si = snap ? LESSONS.findIndex(L => L.id === snap.id) : -1;
   if (si >= 0 && snap.text && snap.pos > 0 && snap.pos < snap.text.length) {
     startLesson(si);
     P.typer.restore(snap);
     toast('Өмнөх дасгалаа зогссон газраас нь үргэлжлүүлж байна');
   } else {
-    let start = LESSONS.findIndex(L => L.id === settings.lessonId);
+    let start = LESSONS.findIndex(L => L.id === progress.lessonId);
     if (start >= 0 && progress.lessons[LESSONS[start].id]) {
       const nxt = LESSONS.findIndex((L, i) => i > start && !progress.lessons[L.id]);
       if (nxt >= 0) start = nxt;
@@ -1418,6 +1603,7 @@ document.addEventListener('keydown', e => {
     startLesson(start);
   }
   startTest();
+  startLove();
   go(HASH_R[location.hash.slice(1)] || 'practice', true);
 }
 })();
