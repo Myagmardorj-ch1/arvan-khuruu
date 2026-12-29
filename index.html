@@ -608,11 +608,18 @@ const LESSONS = [];
 const REVIEW_AFTER = [3, 7, 12, 17];
 {
   const allowed = new Set();
+  let block = [];
   STEPS.forEach((letters, i) => {
+    block.push(...letters);
     letters.forEach(l => allowed.add(l));
     LESSONS.push({ id: 'L' + (i + 1), group: 'Үсэг', title: `${i + 1}. ${letters.map(l => l.toUpperCase()).join(', ')} үсэг`, kind: 'letters', newLetters: letters, allowed: new Set(allowed) });
     const ri = REVIEW_AFTER.indexOf(i);
-    if (ri >= 0) LESSONS.push({ id: 'R' + (ri + 1), group: 'Үсэг', title: i === STEPS.length - 1 ? 'Давталт: бүх үсэг' : `Давталт: эхний ${allowed.size} үсэг`, kind: 'review', allowed: new Set(allowed) });
+    if (ri >= 0) {
+      LESSONS.push({ id: 'R' + (ri + 1), group: 'Үсэг', title: i === STEPS.length - 1 ? 'Давталт 1: бүх үсэг' : `Давталт 1: эхний ${allowed.size} үсэг`, kind: 'review', allowed: new Set(allowed) });
+      const focus = block.length === allowed.size ? block.slice(-4) : block.slice();
+      LESSONS.push({ id: 'R' + (ri + 1) + 'b', group: 'Үсэг', title: `Давталт 2: сүүлийн ${focus.length} үсэг`, kind: 'review', allowed: new Set(allowed), focus });
+      block = [];
+    }
   });
   LESSONS.push({ id: 'LW', group: 'Үсэг', title: 'Урт үгс', kind: 'long' });
 }
@@ -648,7 +655,7 @@ function genLesson(L) {
     case 'letters': {
       const pool = DICT.filter(w => [...w].every(c => L.allowed.has(c)));
       const fresh = pool.filter(w => L.newLetters.some(l => w.includes(l)));
-      const n = L.id === 'L1' ? 22 : 34;
+      const n = L.id === 'L1' ? 26 : 40;
       const out = [];
       for (let i = 0; i < n; i++) {
         const src = (Math.random() < 0.65 || pool.length === fresh.length) ? fresh : pool;
@@ -659,7 +666,8 @@ function genLesson(L) {
       return out.join(' ');
     }
     case 'review': {
-      const pool = DICT.filter(w => [...w].every(c => L.allowed.has(c)));
+      let pool = DICT.filter(w => [...w].every(c => L.allowed.has(c)));
+      if (L.focus) pool = pool.filter(w => L.focus.some(l => w.includes(l)));
       const out = [];
       for (let i = 0; i < 40; i++) { let w, t = 0; do { w = pick(pool); } while (w === out[out.length - 1] && t++ < 6); out.push(w); }
       return out.join(' ');
@@ -1034,6 +1042,8 @@ function renderLessonInfo(L) {
       const k = CHAR2KEY[l];
       return `<span class="chip"><kbd>${l}</kbd>${FINGER_NAME[FINGER[k.code]]} хуруу${settings.map && LATIN[k.code] ? ` <span class="muted">(${LATIN[k.code]})</span>` : ''}</span>`;
     }).join('');
+  } else if (L.kind === 'review' && L.focus) {
+    box.innerHTML = '<span>Сүүлд үзсэн үсгүүдээ давтана:</span>' + L.focus.map(l => `<span class="chip"><kbd>${l}</kbd></span>`).join('');
   } else if (L.kind === 'weak') {
     box.innerHTML = `<span>${KIND_DESC.weak}</span>` + L.letters.map(l => `<span class="chip"><kbd>${esc(l)}</kbd>сул үсэг</span>`).join('');
   } else {
