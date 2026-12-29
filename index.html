@@ -493,10 +493,13 @@ footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:.88rem;
 </main>
 
 <footer>
-  <div class="wrap">Солонго-д зориулав. Явц таны бүртгэлд, энэ төхөөрөмжийн хөтөч дотор хадгалагдана.</div>
+  <div class="wrap">Солонго-д зориулав. Явц таны бүртгэлд онлайн хадгалагдаж, ямар ч төхөөрөмжөөс нэвтрэхэд үргэлжилнэ.</div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
 (() => {
 'use strict';
@@ -506,45 +509,124 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 /* =================== Хадгалалт =================== */
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (LS.hook) LS.hook(k); },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} if (LS.hook) LS.hook(k); },
+  hook: null
 };
 const settings = Object.assign({ theme: 'dark', map: true, stop: false, lesson: null, dur: 60, src: 'words', custom: '', fs: 20, testHint: true }, LS.get('ah_settings', {}));
 const saveSettings = () => LS.set('ah_settings', settings);
 
-/* =================== Нэвтрэх =================== */
-// Бүртгүүлэх боломжгүй, ганц бүртгэлтэй. Нууц үгийг шууд биш, SHA-256 хэшээр нь харьцуулна.
-const ACCOUNTS = { solongo: { name: 'Solongo', hash: 'ce350973b81ba3060d85d290605d0f8574c9c0bee100e3b765242a37f3fd137d' } };
+/* =================== Нэвтрэх, онлайн хадгалалт (Firebase) =================== */
+// Бүртгүүлэх боломжгүй: ганц хэрэглэгчийг Firebase консолоос гараар үүсгэсэн.
+// Нууц үгийг Google-ийн сервер шалгана. Явц хөтөчид хадгалагдаад, Firestore руу хуулбарлагдана.
+const FB_CONFIG = {
+  apiKey: 'AIzaSyBR5BIdLO13YHgIJ3Dy9eB5kNyaWqYql7Y',
+  authDomain: 'solongo-typing.firebaseapp.com',
+  projectId: 'solongo-typing',
+  storageBucket: 'solongo-typing.firebasestorage.app',
+  messagingSenderId: '92808847040',
+  appId: '1:92808847040:web:77248b5feb8a798c555725'
+};
+const ACCOUNTS = { solongo: 'solongo@example.com' };
 const USER_ALIASES = { 'солонго': 'solongo' };
+const SYNC_KEYS = ['progress', 'session', 'free', 'free_undo'];
 document.documentElement.dataset.theme = settings.theme;
-async function sha256(str) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+let fbAuth = null, fbDb = null;
+try {
+  if (window.firebase) {
+    firebase.initializeApp(FB_CONFIG);
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+    fbDb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+  }
+} catch (e) { fbAuth = fbDb = null; }
+const keyOf = (user, n) => 'ah_' + user + '_' + n;
+const numOf = k => +(localStorage.getItem(k) || 0);
+// Сервер дээрх хуулбар энэ төхөөрөмжийнхөөс шинэ бол түүнийг хөтөчид буулгана. true буцаавал өөрчлөгдсөн.
+async function pullCloud(user, uid) {
+  const snap = await fbDb.collection('users').doc(uid).get();
+  if (!snap.exists) return false;
+  const d = snap.data() || {};
+  if (!(+d.stamp > numOf(keyOf(user, 'synced')))) return false;
+  SYNC_KEYS.forEach(n => {
+    const v = d[n];
+    if (typeof v === 'string') localStorage.setItem(keyOf(user, n), v); else localStorage.removeItem(keyOf(user, n));
+  });
+  localStorage.setItem(keyOf(user, 'stamp'), String(d.stamp));
+  localStorage.setItem(keyOf(user, 'synced'), String(d.stamp));
+  return true;
 }
 function setupLogin() {
   document.body.classList.add('locked');
-  const name = $('#loginName'), pass = $('#loginPass'), err = $('#loginErr');
+  const name = $('#loginName'), pass = $('#loginPass'), err = $('#loginErr'), btn = $('#loginForm button');
   name.focus();
   $('#loginForm').addEventListener('submit', async e => {
     e.preventDefault();
     const raw = name.value.trim().toLowerCase();
     const id = USER_ALIASES[raw] || raw;
-    const acc = ACCOUNTS[id];
-    let ok = false;
-    try { ok = !!acc && (await sha256('arvan-khuruu:' + pass.value)) === acc.hash; } catch (ex) { ok = false; }
-    if (ok) { LS.set('ah_user', id); location.reload(); return; }
-    err.textContent = 'Нэр эсвэл нууц үг буруу байна.';
-    pass.select();
+    err.textContent = '';
+    if (!ACCOUNTS[id]) { err.textContent = 'Нэр эсвэл нууц үг буруу байна.'; pass.select(); return; }
+    if (!fbAuth) { err.textContent = 'Нэвтрэхэд интернэт холболт хэрэгтэй. Холболтоо шалгаад хуудсаа дахин ачаална уу.'; return; }
+    btn.disabled = true; btn.textContent = 'Нэвтэрч байна…';
+    try {
+      const cred = await fbAuth.signInWithEmailAndPassword(ACCOUNTS[id], pass.value);
+      try { if (await pullCloud(id, cred.user.uid)) sessionStorage.setItem('ah_pulled', '1'); } catch (ex) {}
+      LS.set('ah_user', id); location.reload(); return;
+    } catch (ex) {
+      const c = ex && ex.code || '';
+      err.textContent = c === 'auth/network-request-failed' ? 'Интернэт холболтоо шалгана уу.'
+        : c === 'auth/too-many-requests' ? 'Олон удаа буруу оруулсан тул түр хаагдлаа. Хэсэг хүлээгээд дахин оролдоно уу.'
+        : 'Нэр эсвэл нууц үг буруу байна.';
+      pass.select();
+    }
+    btn.disabled = false; btn.textContent = 'Нэвтрэх';
   });
 }
 const USER = LS.get('ah_user', null);
 if (!USER || !ACCOUNTS[USER]) { setupLogin(); return; }
 document.body.classList.remove('locked');
-const K = n => 'ah_' + USER + '_' + n;
+const K = n => keyOf(USER, n);
 if (localStorage.getItem(K('progress')) == null) {
   ['progress', 'session', 'free', 'free_undo'].forEach(n => {
     const v = localStorage.getItem('ah_' + n);
     if (v != null) { localStorage.setItem(K(n), v); localStorage.removeItem('ah_' + n); }
+  });
+}
+if (!numOf(K('stamp')) && localStorage.getItem(K('progress')) != null) localStorage.setItem(K('stamp'), String(Date.now()));
+const Cloud = { user: null, ready: false, timer: null, first: 0 };
+const SYNC_SET = new Set(SYNC_KEYS.map(n => K(n)));
+LS.hook = k => {
+  if (!SYNC_SET.has(k)) return;
+  localStorage.setItem(K('stamp'), String(Date.now()));
+  queuePush();
+};
+function queuePush() {
+  if (!Cloud.first) Cloud.first = Date.now();
+  clearTimeout(Cloud.timer);
+  // Шивж байх үед 4 секунд завсарлахад, эсвэл дор хаяж 30 секунд тутамд илгээнэ.
+  Cloud.timer = setTimeout(pushCloud, Date.now() - Cloud.first > 30000 ? 0 : 4000);
+}
+function pushCloud() {
+  clearTimeout(Cloud.timer); Cloud.first = 0;
+  if (!fbDb || !Cloud.user || !Cloud.ready) return Promise.resolve();
+  const stamp = numOf(K('stamp'));
+  if (!stamp || stamp <= numOf(K('synced'))) return Promise.resolve();
+  const data = { stamp, name: USER };
+  SYNC_KEYS.forEach(n => { data[n] = localStorage.getItem(K(n)); });
+  localStorage.setItem(K('synced'), String(stamp));
+  return fbDb.collection('users').doc(Cloud.user.uid).set(data).catch(() => {
+    if (numOf(K('synced')) === stamp) localStorage.setItem(K('synced'), '0');
+  });
+}
+if (fbAuth) {
+  fbAuth.onAuthStateChanged(async u => {
+    if (!u) { LS.hook = null; LS.del('ah_user'); location.reload(); return; }
+    Cloud.user = u;
+    try {
+      if (await pullCloud(USER, u.uid)) { LS.hook = null; sessionStorage.setItem('ah_pulled', '1'); location.reload(); return; }
+    } catch (e) {}
+    Cloud.ready = true;
+    pushCloud();
   });
 }
 const progress = Object.assign({ lessons: {}, history: [], keys: {}, time: 0, sessions: [], sessionStart: null, sessionTime0: 0, archived: false, love: 0, lessonId: null }, LS.get(K('progress'), {}));
@@ -1355,8 +1437,8 @@ function freeSave() {
   $('#fSaved').textContent = 'Хадгалсан ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
 freeText.addEventListener('input', () => { freeCounts(); clearTimeout(saveT); saveT = setTimeout(freeSave, 300); });
-window.addEventListener('pagehide', () => { LS.set(K('free'), freeText.value); saveProgress(); saveSession(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { saveProgress(); saveSession(); } });
+window.addEventListener('pagehide', () => { LS.set(K('free'), freeText.value); saveProgress(); saveSession(); pushCloud(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { saveProgress(); saveSession(); pushCloud(); } });
 function insertText(ta, s) {
   ta.focus();
   let ok = false;
@@ -1479,8 +1561,12 @@ $('#lessonGrid').addEventListener('click', e => {
 });
 $('#continueBtn').addEventListener('click', () => go('practice'));
 $('#newSessBtn').addEventListener('click', newSession);
-$('#logoutBtn').addEventListener('click', () => {
+$('#logoutBtn').addEventListener('click', async () => {
   saveProgress(); saveSession(); LS.set(K('free'), freeText.value);
+  const b = $('#logoutBtn'); b.disabled = true;
+  await Promise.race([pushCloud(), new Promise(res => setTimeout(res, 4000))]);
+  LS.hook = null;
+  try { if (fbAuth) await fbAuth.signOut(); } catch (e) {}
   LS.del('ah_user'); location.reload();
 });
 $('#weakBtn').addEventListener('click', () => { go('practice'); startWeak(); });
@@ -1606,6 +1692,7 @@ document.addEventListener('keydown', e => {
   startTest();
   startLove();
   go(HASH_R[location.hash.slice(1)] || 'practice', true);
+  if (sessionStorage.getItem('ah_pulled')) { sessionStorage.removeItem('ah_pulled'); setTimeout(() => toast('Онлайн хадгалсан явцыг татлаа'), 600); }
 }
 })();
 </script>
