@@ -365,7 +365,7 @@ footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:.88rem;
 
   <!-- ============ ЯВЦ ============ -->
   <section class="view" id="view-progress" aria-label="Явц">
-    <h2>Таны явц</h2>
+    <div class="bar"><h2 style="margin-right:auto">Таны явц</h2><button class="btn primary" id="continueBtn">Дасгалаа үргэлжлүүлэх</button></div>
     <div class="cards">
       <div class="stat"><div class="v" id="sDone">0</div><div class="l">дууссан хичээл</div></div>
       <div class="stat"><div class="v" id="sBest">0</div><div class="l">шилдэг хурд, үг/мин</div></div>
@@ -578,9 +578,24 @@ const TEXTS = [
   'Наадам бол монголчуудын хамгийн том баяр. Бөх барилдаж, морь уралдаж, сур харвана. Хүмүүс гэр бүлээрээ цугларч, хуушуур идэн баярыг тэмдэглэдэг.',
   'Технологи хурдацтай хөгжиж байна. Өнөөдөр хүмүүс утсаараа мэдээ уншиж, худалдаа хийж, хол байгаа ойр дотныхонтойгоо ярьдаг. Гэвч дэлгэцийн өмнө хэт удаан суух нь эрүүл мэндэд муу.',
   'Хөвсгөл нуур Монголын хойд хэсэгт оршдог. Ус нь маш тунгалаг тул ёроол нь харагддаг. Зуны улиралд олон жуулчин ирж, нуурын эрэг дээр амарч, загас барьдаг.',
-  'Багш маань бидэнд алдаа гаргахаас бүү ай гэж хэлдэг. Алдаа бол суралцахын нэг хэсэг. Алдаагаа ойлгож засвал дараагийн удаа илүү сайн болно.'
+  'Багш маань бидэнд алдаа гаргахаас бүү ай гэж хэлдэг. Алдаа бол суралцахын нэг хэсэг. Алдаагаа ойлгож засвал дараагийн удаа илүү сайн болно.',
+  'Монгол гэр бол нүүдэлчдийн уламжлалт орон сууц. Хана, унь, тооно, хаалгаас бүрдэх бөгөөд хэдхэн цагийн дотор буулгаж, дахин барьж болдог. Гэрийн голд зуух тавьж, хойморт хүндэтгэлтэй зочноо суулгадаг.',
+  'Говь нутаг өргөн уудам, элсэн манхан, хад чулуу ихтэй. Зун нь халуун, өвөл нь хүйтэн байдаг. Энд тэмээ, хавтгай, говийн баавгай зэрэг ховор амьтад амьдардаг.',
+  'Цагаан сар бол монголчуудын шинэ жилийн баяр. Битүүний орой гэр бүлээрээ цуглаж, буузаа идэж, хуучин оноо үдэнэ. Шинийн нэгэнд ахмадууддаа золгож, сайн сайхныг ерөөдөг.',
+  'Эрүүл байхын тулд өдөр бүр хөдөлгөөн хийж, цагтаа унтах хэрэгтэй. Хүнсний ногоо, жимс ихээр идэж, ус хангалттай уух нь чухал. Сэтгэл санаагаа тайван байлгах нь бас эрүүл мэндэд тустай.',
+  'Монгол адуу намхан ч тэсвэр хатуужил сайтай. Эрт дээр үеэс монголчууд морь унаж, хол газар аялж, мал маллаж ирсэн. Тиймээс морийг хүний хамгийн үнэнч нөхөр гэж үздэг.',
+  'Шинэ зүйл сурахад тэвчээр хэрэгтэй. Өдөр бүр бага багаар давтвал мэдлэг удаан хадгалагддаг. Алдаа гаргахаас бүү ай, харин алдаанаасаа сургамж ав.'
 ];
-const TEXT_TITLES = ['Монгол орон', 'Дасгалын нууц', 'Өвлийн өглөө', 'Ном унших', 'Наадам', 'Технологи', 'Хөвсгөл нуур', 'Алдаанаас суралцах'];
+const ABBR = ['МУИС', 'УИХ', 'НҮБ', 'АНУ', 'ОХУ', 'БНХАУ', 'ШУТИС', 'МУБИС', 'ЕБС', 'ХХК', 'ТББ', 'ЮНЕСКО'];
+const ABBR_SENT = ['Ах маань МУИС-д сурдаг.', 'УИХ-ын чуулган эхэллээ.', 'Монгол Улс НҮБ-ын гишүүн.', 'Эгч АНУ руу аялсан.', 'Манай ЕБС-ийн багш нар сайн.',
+  'Тэр ХХК-д ажилладаг.', 'ЮНЕСКО Наадмыг бүртгэсэн.', 'Дүү маань ШУТИС-д элссэн.', 'Бид ТББ байгуулсан.'];
+const PUNCT3 = ['Сайн уу, найз минь? Хаана явж байна?', 'Багш хэлэхдээ: "Маргааш шалгалттай, бэлдээрэй."', 'Улаан, шар, ногоон, цэнхэр - солонгын өнгө.',
+  'Чи "Тийм" гэж хэлсэн үү, "Үгүй" гэж хэлсэн үү?', 'Бид ном уншиж, дуу сонсож, зураг зурсан.', 'Анхааруулга: гараа харалгүй бичээрэй.',
+  'Хэн ирэх вэ? Бат, Болд, Сараа гурав ирнэ.', 'Тэр инээгээд: "За, явцгаая" гэв.', 'Хаврын улиралд: цас хайлж, гол урсаж, өвс ногоорно.'];
+const DIGIT3 = ['2025 оны 3 сарын 8-нд баяр болно.', 'Галт тэрэг 21:45 цагт хөдөлнө.', 'Энэ гутал 89000₮, тэр цамц 45000₮.', 'Сургууль 1-р сарын 2-нд эхэлнэ.',
+  'Анги 30 сурагчтай, 18 нь охид.', 'Ус 100 хэмд буцалдаг.', 'Монгол Улсын хүн ам 3.5 сая орчим.', 'Тест 95%, шалгалт 88% байлаа.', '№12 сургуулийн 5-р анги.',
+  'Уулзалт 14:00-16:30 цагийн хооронд болно.'];
+const TEXT_TITLES = ['Монгол орон', 'Дасгалын нууц', 'Өвлийн өглөө', 'Ном унших', 'Наадам', 'Технологи', 'Хөвсгөл нуур', 'Алдаанаас суралцах', 'Монгол гэр', 'Говь', 'Цагаан сар', 'Эрүүл мэнд', 'Монгол адуу', 'Сурах арга'];
 
 const rand = n => Math.floor(Math.random() * n);
 const pick = a => a[rand(a.length)];
@@ -590,19 +605,26 @@ const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i-
 const STEPS = [['ө', 'р'], ['а', 'л'], ['о', 'д'], ['х', 'б'], ['н', 'э'], ['й', 'ы'], ['г', 'у'], ['ү', 'ш'], ['и', 'т'], ['с', 'м'],
   ['ж', 'з'], ['ч', 'в'], ['ц', 'ь'], ['я', 'е'], ['ю', 'ё'], ['к', 'п'], ['ф', 'щ'], ['ъ']];
 const LESSONS = [];
+const REVIEW_AFTER = [3, 7, 12, 17];
 {
   const allowed = new Set();
   STEPS.forEach((letters, i) => {
     letters.forEach(l => allowed.add(l));
     LESSONS.push({ id: 'L' + (i + 1), group: 'Үсэг', title: `${i + 1}. ${letters.map(l => l.toUpperCase()).join(', ')} үсэг`, kind: 'letters', newLetters: letters, allowed: new Set(allowed) });
+    const ri = REVIEW_AFTER.indexOf(i);
+    if (ri >= 0) LESSONS.push({ id: 'R' + (ri + 1), group: 'Үсэг', title: i === STEPS.length - 1 ? 'Давталт: бүх үсэг' : `Давталт: эхний ${allowed.size} үсэг`, kind: 'review', allowed: new Set(allowed) });
   });
+  LESSONS.push({ id: 'LW', group: 'Үсэг', title: 'Урт үгс', kind: 'long' });
 }
 LESSONS.push({ id: 'C1', group: 'Том үсэг', title: 'Том үсэг: хүн, газрын нэр', kind: 'caps1' });
 LESSONS.push({ id: 'C2', group: 'Том үсэг', title: 'Том үсэг: нэртэй өгүүлбэр', kind: 'caps2' });
+LESSONS.push({ id: 'C3', group: 'Том үсэг', title: 'Том үсэг: товчилсон нэр', kind: 'caps3' });
 LESSONS.push({ id: 'P1', group: 'Цэг таслал', title: 'Цэг ба таслал', kind: 'punct1' });
 LESSONS.push({ id: 'P2', group: 'Цэг таслал', title: 'Асуулт, хашилт, хоёр цэг', kind: 'punct2' });
+LESSONS.push({ id: 'P3', group: 'Цэг таслал', title: 'Цэг таслал: холимог', kind: 'punct3' });
 LESSONS.push({ id: 'D1', group: 'Тоо', title: 'Тоо: 0–9', kind: 'digits1' });
 LESSONS.push({ id: 'D2', group: 'Тоо', title: 'Тоо, ₮, %, №', kind: 'digits2' });
+LESSONS.push({ id: 'D3', group: 'Тоо', title: 'Тоо: огноо, цаг, үнэ', kind: 'digits3' });
 TEXT_TITLES.forEach((t, i) => LESSONS.push({ id: 'T' + (i + 1), group: 'Бүтэн бичвэр', title: 'Бичвэр: ' + t, kind: 'text', text: TEXTS[i] }));
 
 const KIND_DESC = {
@@ -613,7 +635,12 @@ const KIND_DESC = {
   digits1: 'Энэ гарт тоо Shift-тэй гарна. Эсрэг гарын Shift-ийг ашиглаарай.',
   digits2: 'Тоо Shift-тэй, ₮ % № тэмдэг Shift-гүй бичигдэнэ.',
   text: 'Бүтэн бичвэр. Тайван, жигд хэмнэлээр бичээрэй.',
-  weak: 'Таны хамгийн их алддаг үсгүүдийг агуулсан үгс.'
+  weak: 'Таны хамгийн их алддаг үсгүүдийг агуулсан үгс.',
+  review: 'Өмнө үзсэн бүх үсгээ холимог үгээр давтана. Шинэ үсэг алга.',
+  long: 'Найм ба түүнээс олон үсэгтэй урт үгс. Хэмнэлээ алдалгүй бичээрэй.',
+  caps3: 'Товчилсон нэрийг бүхэлд нь том үсгээр бичнэ. Shift-ээ дарсаар байж бичиж болно.',
+  punct3: 'Цэг, таслал, асуулт, хашилт, хоёр цэг, зураас холилдсон өгүүлбэрүүд.',
+  digits3: 'Огноо, цаг, үнэ бичнэ. Цагийн хоёр цэг (:) Shift-гүй, тоо Shift-тэй.'
 };
 
 function genLesson(L) {
@@ -631,6 +658,16 @@ function genLesson(L) {
       }
       return out.join(' ');
     }
+    case 'review': {
+      const pool = DICT.filter(w => [...w].every(c => L.allowed.has(c)));
+      const out = [];
+      for (let i = 0; i < 40; i++) { let w, t = 0; do { w = pick(pool); } while (w === out[out.length - 1] && t++ < 6); out.push(w); }
+      return out.join(' ');
+    }
+    case 'long': return shuffle(DICT.filter(w => [...w].length >= 8)).slice(0, 26).join(' ');
+    case 'caps3': return [...shuffle(ABBR).slice(0, 6), ...shuffle(ABBR_SENT).slice(0, 5)].join(' ');
+    case 'punct3': return shuffle(PUNCT3).slice(0, 6).join(' ');
+    case 'digits3': return shuffle(DIGIT3).slice(0, 7).join(' ');
     case 'caps1': return shuffle(NAMES).slice(0, 20).join(' ');
     case 'caps2': return shuffle(NAME_PHRASES).slice(0, 9).join(' ');
     case 'punct1': return shuffle(PUNCT1).slice(0, 8).join(' ');
@@ -771,7 +808,7 @@ class Typer {
   }
   focus() { this.cap.focus({ preventScroll: true }); }
   load(text) {
-    Object.assign(this, { text, pos: 0, typed: [], errSet: new Set(), keys: 0, goodKeys: 0, goodChars: 0, errors: 0, t0: 0, t1: 0, done: false });
+    Object.assign(this, { text, pos: 0, typed: [], errSet: new Set(), keys: 0, goodKeys: 0, goodChars: 0, errors: 0, t0: 0, t1: 0, done: false, offset: 0 });
     this.view.innerHTML = ''; this.spans = [];
     this.append(text);
     this.view.scrollTop = 0;
@@ -796,6 +833,18 @@ class Typer {
     this.view.appendChild(frag);
   }
   extend(str) { this.text += str; this.append(str); }
+  snapshot() {
+    return { text: this.text, pos: this.pos, typed: this.typed.slice(0, this.pos), err: [...this.errSet], keys: this.keys,
+      goodKeys: this.goodKeys, goodChars: this.goodChars, errors: this.errors, ms: Math.round(this.elapsed()) };
+  }
+  restore(s) {
+    this.load(s.text);
+    Object.assign(this, { pos: s.pos, typed: s.typed.slice(0, s.pos), errSet: new Set(s.err), keys: s.keys, goodKeys: s.goodKeys,
+      goodChars: s.goodChars, errors: s.errors, offset: s.ms || 0 });
+    for (let i = 0; i <= this.pos; i++) this.paint(i);
+    this.scroll();
+    this.o.onUpdate && this.o.onUpdate(this);
+  }
   keydown(e) {
     if (e.isComposing) return;
     if (e.ctrlKey || e.metaKey || (e.altKey && !(e.getModifierState && e.getModifierState('AltGraph')))) return;
@@ -816,7 +865,7 @@ class Typer {
   }
   input(ch, code) {
     if (this.done || this.pos >= this.text.length) return;
-    if (!this.t0) { this.t0 = performance.now(); this.o.onStart && this.o.onStart(this); }
+    if (!this.t0) { this.t0 = performance.now() - (this.offset || 0); this.o.onStart && this.o.onStart(this); }
     const exp = this.text[this.pos];
     const ok = ch === exp || (!CHAR2KEY[exp] && ch !== ' ' && exp !== ' ');
     this.keys++;
@@ -876,7 +925,7 @@ class Typer {
   shake() {
     this.box.classList.remove('shake'); void this.box.offsetWidth; this.box.classList.add('shake');
   }
-  elapsed() { return this.t0 ? ((this.t1 || performance.now()) - this.t0) : 0; }
+  elapsed() { return this.t0 ? ((this.t1 || performance.now()) - this.t0) : (this.offset || 0); }
   wpm(ms) { ms = ms ?? this.elapsed(); return ms < 1500 ? 0 : this.goodChars / 5 / (ms / 60000); }
   acc() { return this.keys ? this.goodKeys / this.keys * 100 : 100; }
   expected() { return this.done ? null : this.text[this.pos]; }
@@ -926,11 +975,20 @@ P.typer = new Typer($('#pBox'), {
     const ch = t.expected();
     highlightNext(pKb, ch);
     $('#pHint').innerHTML = hintHTML(ch);
+    queueSession();
   },
   onRestart: () => startLesson(P.idx),
   onEnter: () => { if (P.lastPass && !P.weak && P.idx < LESSONS.length - 1) startLesson(P.idx + 1); else startLesson(P.idx); },
   onDone: t => lessonDone(t)
 });
+var sessT; // var: Typer-ийн constructor эрт дууддаг
+function saveSession() {
+  clearTimeout(sessT);
+  const t = P.typer;
+  if (!t || P.weak || t.done || t.pos === 0) { LS.del('ah_session'); return; }
+  LS.set('ah_session', Object.assign({ id: LESSONS[P.idx].id }, t.snapshot()));
+}
+function queueSession() { clearTimeout(sessT); sessT = setTimeout(saveSession, 400); }
 let vShift = false;
 function virtualPress(typer, code) {
   if (code === 'ShiftLeft' || code === 'ShiftRight') { vShift = !vShift; toast(vShift ? 'Shift идэвхтэй' : 'Shift унтарлаа'); return; }
@@ -985,7 +1043,7 @@ function renderLessonInfo(L) {
 function startLesson(i) {
   P.weak = null;
   P.idx = Math.max(0, Math.min(LESSONS.length - 1, i));
-  settings.lesson = P.idx; saveSettings();
+  settings.lessonId = LESSONS[P.idx].id; saveSettings();
   const L = LESSONS[P.idx];
   fillLessonSelect();
   renderLessonInfo(L);
@@ -1010,6 +1068,7 @@ function lessonDone(t) {
   const ms = t.elapsed(), wpm = t.wpm(ms), acc = t.acc();
   const pass = acc >= 90;
   P.lastPass = pass;
+  LS.del('ah_session');
   progress.time += ms;
   const L = P.weak || LESSONS[P.idx];
   addHistory({ d: Date.now(), k: 'l', w: +wpm.toFixed(1), a: +acc.toFixed(1), n: P.weak ? 'Сул үсгийн давтлага' : L.title });
@@ -1161,7 +1220,8 @@ function freeSave() {
   $('#fSaved').textContent = 'Хадгалсан ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
 freeText.addEventListener('input', () => { freeCounts(); clearTimeout(saveT); saveT = setTimeout(freeSave, 300); });
-window.addEventListener('pagehide', () => { LS.set('ah_free', freeText.value); saveProgress(); });
+window.addEventListener('pagehide', () => { LS.set('ah_free', freeText.value); saveProgress(); saveSession(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { saveProgress(); saveSession(); } });
 function insertText(ta, s) {
   ta.focus();
   let ok = false;
@@ -1230,6 +1290,7 @@ function renderProgress() {
   const mins = Math.round(progress.time / 60000);
   $('#sTime').textContent = mins >= 60 ? Math.floor(mins / 60) + ' цаг ' + (mins % 60) + ' мин' : mins + ' мин';
   renderChart();
+  $('#continueBtn').textContent = 'Үргэлжлүүлэх: ' + (P.weak ? 'сул үсгийн давтлага' : LESSONS[P.idx].title);
   const weak = weakLetters(8);
   const wl = $('#weakList');
   if (!weak.length) wl.innerHTML = '<div class="empty">Одоогоор алдаа хангалттай бүртгэгдээгүй байна. Хэдэн хичээл хийсний дараа энд гарна.</div>';
@@ -1270,6 +1331,7 @@ $('#lessonGrid').addEventListener('click', e => {
   const b = e.target.closest('.lesson-tile'); if (!b) return;
   go('practice'); startLesson(+b.dataset.i);
 });
+$('#continueBtn').addEventListener('click', () => go('practice'));
 $('#weakBtn').addEventListener('click', () => { go('practice'); startWeak(); });
 $('#resetBtn').addEventListener('click', () => {
   if (!confirm('Бүх хичээлийн явц, график, алдааны бүртгэлийг устгах уу? Энэ үйлдлийг буцаах боломжгүй. Чөлөөт бичих текст хэвээр үлдэнэ.')) return;
@@ -1301,6 +1363,7 @@ function go(view, fromHash) {
   $$('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === view)));
   if (!fromHash && location.hash !== '#' + HASH[view]) history.replaceState(null, '', '#' + HASH[view]);
   if (view === 'progress') renderProgress();
+  if (view === 'practice') setTimeout(() => P.typer.scroll(), 0);
   if (view === 'free') setTimeout(() => freeText.focus(), 0);
   refocus();
 }
@@ -1329,9 +1392,21 @@ document.addEventListener('keydown', e => {
 
 /* =================== Эхлүүлэх =================== */
 {
-  let start = settings.lesson;
-  if (start == null) { start = LESSONS.findIndex(L => !progress.lessons[L.id]); if (start < 0) start = 0; }
-  startLesson(start);
+  const snap = LS.get('ah_session', null);
+  const si = snap ? LESSONS.findIndex(L => L.id === snap.id) : -1;
+  if (si >= 0 && snap.text && snap.pos > 0 && snap.pos < snap.text.length) {
+    startLesson(si);
+    P.typer.restore(snap);
+    toast('Өмнөх дасгалаа зогссон газраас нь үргэлжлүүлж байна');
+  } else {
+    let start = LESSONS.findIndex(L => L.id === settings.lessonId);
+    if (start >= 0 && progress.lessons[LESSONS[start].id]) {
+      const nxt = LESSONS.findIndex((L, i) => i > start && !progress.lessons[L.id]);
+      if (nxt >= 0) start = nxt;
+    }
+    if (start < 0) { start = LESSONS.findIndex(L => !progress.lessons[L.id]); if (start < 0) start = 0; }
+    startLesson(start);
+  }
   startTest();
   go(HASH_R[location.hash.slice(1)] || 'practice', true);
 }
