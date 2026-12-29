@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Арван хуруу — монгол кирилл бичгээр 10 хуруугаар шивж сурах</title>
+<meta name="description" content="Монгол кирилл үсгээр гараа харалгүй, 10 хуруугаар шивж сурах үнэгүй дасгал. Бүртгэл, зар байхгүй.">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f4b'/%3E%3Crect x='10' y='34' width='12' height='12' rx='3' fill='%23f3eedf'/%3E%3Crect x='26' y='34' width='12' height='12' rx='3' fill='%23da2032'/%3E%3Crect x='42' y='34' width='12' height='12' rx='3' fill='%23f3eedf'/%3E%3Crect x='18' y='18' width='12' height='12' rx='3' fill='%23f3eedf'/%3E%3Crect x='34' y='18' width='12' height='12' rx='3' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+<style>
+:root{
+  --red:#da2032; --red-glow:rgba(218,32,50,.55); --gold:#f2c14e;
+  --f-pinky:#f4c4cc; --f-ring:#f8dfa0; --f-middle:#c6ebc0; --f-lindex:#bcdcf7; --f-rindex:#d8cdf7; --f-thumb:#e6e3da;
+  --key-ink:#10224a;
+  --sans:"PT Sans","Segoe UI","Noto Sans",Arial,sans-serif;
+  --mono:"PT Mono","Noto Sans Mono","Consolas",monospace;
+  --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#0b1f4b; --bg-deep:#081739; --surface:#11295e; --surface-2:#173470; --line:#27457f;
+  --ink:#eef2fb; --ink-soft:#a9b9dc; --ink-faint:#7488b5;
+  --paper:#f3eedf; --paper-ink:#14244a; --paper-soft:#8b8a80; --paper-cur:#fbe7a6;
+  --well:#081739; --ok:#2f8f5b; --bad-bg:#f6c2c6;
+}
+[data-theme="light"]{
+  --bg:#e7ecf6; --bg-deep:#d9e1f0; --surface:#ffffff; --surface-2:#eef2f9; --line:#c9d4e8;
+  --ink:#0d1c3f; --ink-soft:#4a5e88; --ink-faint:#7a8aab;
+  --paper:#fffdf6; --paper-ink:#14244a; --paper-soft:#9a978b; --paper-cur:#fbe7a6;
+  --well:#0f2a63; --ok:#2f8f5b; --bad-bg:#f6c2c6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:hidden;min-height:100vh}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (max-width:520px){.wrap{padding:0 10px}}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:auto}
+.brand-mark{display:grid;grid-template-columns:repeat(3,9px);gap:3px}
+.brand-mark i{width:9px;height:9px;border-radius:2px;background:var(--ink)}
+.brand-mark i:nth-child(5){background:var(--red)}
+.brand-mark i:nth-child(1),.brand-mark i:nth-child(3){opacity:0}
+.brand b{font-size:1.2rem;letter-spacing:.01em}
+.tools{display:flex;align-items:center;gap:8px}
+.switch{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink-soft);cursor:pointer;user-select:none}
+.switch input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:background .15s;flex:none}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked{background:var(--red)}
+.switch input:checked::after{transform:translateX(16px)}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.icon-btn svg{width:18px;height:18px}
+nav.tabs{display:flex;gap:2px;width:100%;order:3;overflow:hidden}
+nav.tabs button{flex:1 1 0;min-width:0;border:0;background:none;padding:10px 4px;border-bottom:3px solid transparent;color:var(--ink-soft);font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs .short{display:none}
+@media (max-width:480px){nav.tabs .short{display:inline}nav.tabs .long{display:none}}
+@media (min-width:900px){
+  nav.tabs{order:0;width:auto;flex:0 1 auto}
+  nav.tabs button{flex:0 0 auto;padding:18px 12px 15px}
+  .brand{margin-right:12px}
+  .tools{margin-left:auto}
+}
+@media (max-width:420px){.switch span{display:none}}
+
+main{padding:18px 0 40px}
+.view{display:none}
+.view.active{display:block}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:1.5rem}
+h3{font-size:1.1rem}
+.muted{color:var(--ink-soft)}
+
+/* ---------- controls ---------- */
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+.lesson-pick{display:flex;gap:6px;flex:1 1 320px;min-width:0}
+.lesson-pick select{flex:1;min-width:0}
+select,.btn,.seg button{border:1px solid var(--line);background:var(--surface);border-radius:10px;height:40px;padding:0 12px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-soft) 50%),linear-gradient(135deg,var(--ink-soft) 50%,transparent 50%);background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px;text-overflow:ellipsis}
+select option,select optgroup{background:var(--surface);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sq{width:40px;padding:0;flex:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink-soft);font-size:.95rem;user-select:none}
+.chk input{width:18px;height:18px;accent-color:var(--red);margin:0}
+.seg{display:inline-flex;border-radius:10px;overflow:hidden;border:1px solid var(--line);flex-wrap:wrap}
+.seg button{border:0;border-radius:0;background:var(--surface);height:38px;font-weight:700;color:var(--ink-soft)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--paper-ink)}
+.ctl-label{font-size:.85rem;color:var(--ink-soft);margin-right:2px}
+
+.lesson-info{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:30px;margin-bottom:10px;color:var(--ink-soft);font-size:.95rem}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;color:var(--ink)}
+.chip kbd{font-family:var(--mono);background:var(--paper);color:var(--paper-ink);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:1rem;padding:0 6px}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+.stat .v{font-size:1.6rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:.82rem;color:var(--ink-soft)}
+.stat.timer .v{color:var(--gold)}
+@media (max-width:520px){.stat{padding:6px 8px}.stat .v{font-size:1.25rem}}
+
+/* ---------- typing box ---------- */
+.typebox{position:relative;background:var(--paper);color:var(--paper-ink);border-radius:var(--radius);padding:16px clamp(14px,3vw,28px);cursor:text;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 30px rgba(3,10,30,.25)}
+.typebox .text{--lh:1.75em;font-family:var(--mono);font-size:clamp(20px,3.3vw,30px);line-height:var(--lh);height:calc(var(--lh) * 3);overflow:hidden;position:relative;scroll-behavior:smooth;word-break:normal;overflow-wrap:normal}
+.typebox.small .text{height:calc(var(--lh) * 4);font-size:clamp(18px,2.6vw,26px)}
+.text .w{white-space:nowrap}
+.ch{border-radius:3px;transition:background-color .08s}
+.ch.ok{color:var(--paper-soft)}
+.ch.fix{color:#b07a12}
+.ch.bad{color:#a3121f;background:var(--bad-bg)}
+.ch.cur{background:var(--paper-cur);box-shadow:inset 0 -3px 0 var(--red)}
+.ch.cur.err{background:var(--bad-bg)}
+.ch.sp.bad{background:var(--bad-bg)}
+.cap{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none;pointer-events:none;font-size:16px}
+.focus-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(243,238,223,.78);border-radius:var(--radius);font-weight:700;font-size:1.05rem;color:var(--paper-ink);backdrop-filter:blur(2px)}
+.typebox.focused .focus-hint,.typebox.showing-result .focus-hint{display:none}
+.typebox.shake{animation:shake .18s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.result{position:absolute;inset:0;background:var(--paper);border-radius:var(--radius);display:none;align-items:center;justify-content:center;padding:14px;z-index:2;cursor:default}
+.typebox.showing-result .result{display:flex;position:relative;inset:auto;padding:4px 0;min-height:calc(1.75em * 3)}
+.typebox.showing-result .text{display:none}
+.res-card{text-align:center;max-width:560px;width:100%}
+.res-card h3{font-size:clamp(1.15rem,2.6vw,1.5rem);margin-bottom:6px}
+.res-card p{margin:4px 0 12px;color:#4b5874}
+.res-nums{display:flex;justify-content:center;gap:clamp(14px,4vw,36px);flex-wrap:wrap;margin:8px 0}
+.res-nums div{display:flex;flex-direction:column;align-items:center}
+.res-nums b{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.res-nums span{font-size:.85rem;color:#5b6784}
+.res-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.res-btns .btn{background:#fff;border-color:#d8d2c0;color:var(--paper-ink)}
+.res-btns .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.pass b{color:#1f7a4a}.fail b{color:#a3121f}
+
+.hint{min-height:28px;margin:10px 2px;font-size:1rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hint kbd{font-family:var(--mono);background:var(--red);color:#fff;border-radius:6px;padding:0 8px;font-size:1.1rem;min-width:26px;text-align:center}
+.hint strong{color:var(--ink)}
+
+/* ---------- keyboard ---------- */
+.kb-wrap{background:var(--well);border-radius:18px;padding:clamp(6px,1.4vw,14px);border:1px solid rgba(255,255,255,.06)}
+.kb{display:flex;flex-direction:column;gap:clamp(3px,.55vw,6px);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.kb-row{display:flex;gap:clamp(3px,.55vw,6px)}
+.key{flex:var(--w,1) var(--w,1) 0;min-width:0;height:clamp(30px,6vw,48px);border-radius:clamp(4px,.8vw,9px);background:var(--fc,#e6e3da);color:var(--key-ink);position:relative;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:clamp(13px,2.5vw,21px);box-shadow:0 2px 0 rgba(0,0,0,.4);cursor:pointer;transition:transform .06s,background-color .1s;line-height:1}
+.key.spacer{visibility:hidden}
+.key .s{position:absolute;top:clamp(2px,.4vw,5px);left:clamp(3px,.5vw,6px);font-size:.62em;opacity:.75}
+.key .lt{position:absolute;bottom:clamp(2px,.35vw,4px);right:clamp(3px,.5vw,6px);font-family:var(--sans);font-size:.5em;opacity:.5}
+.key.mod{font-family:var(--sans);font-size:clamp(9px,1.4vw,13px);font-weight:700;opacity:.88}
+.key.home::after{content:"";position:absolute;bottom:clamp(4px,.7vw,8px);left:50%;width:22%;height:2px;margin-left:-11%;border-radius:2px;background:currentColor;opacity:.55}
+.key.next{background:var(--red);color:#fff;box-shadow:0 0 0 2px #fff3,0 0 18px var(--red-glow);opacity:1}
+.key.press{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,.4)}
+.key.wrong{outline:3px solid var(--gold);outline-offset:-3px}
+.kb.static .key{cursor:default}
+@media (max-width:560px){.key .lt{display:none}.key .s{font-size:.55em}}
+.f-lp,.f-rp{--fc:var(--f-pinky)} .f-lr,.f-rr{--fc:var(--f-ring)} .f-lm,.f-rm{--fc:var(--f-middle)}
+.f-li{--fc:var(--f-lindex)} .f-ri{--fc:var(--f-rindex)} .f-th{--fc:var(--f-thumb)}
+
+.hands{display:flex;justify-content:center;gap:clamp(24px,10vw,120px);margin-top:clamp(8px,1.4vw,14px)}
+.hand{display:flex;flex-direction:column;align-items:center}
+.fingers{display:flex;align-items:flex-end;gap:clamp(3px,.6vw,6px)}
+.finger{width:clamp(12px,2.4vw,22px);border-radius:999px 999px 5px 5px;background:var(--fc);opacity:.45;transition:opacity .12s,background-color .12s}
+.finger[data-f$="p"]{height:clamp(20px,3.6vw,34px)}
+.finger[data-f$="r"]{height:clamp(27px,4.8vw,45px)}
+.finger[data-f$="m"]{height:clamp(30px,5.4vw,50px)}
+.finger[data-f$="i"]{height:clamp(27px,4.8vw,45px)}
+.finger.thumb{height:clamp(16px,2.8vw,26px);margin:0 clamp(2px,.6vw,6px)}
+.palm{width:100%;height:clamp(12px,2vw,18px);background:rgba(255,255,255,.12);border-radius:0 0 14px 14px;margin-top:3px}
+.finger.act{opacity:1;background:var(--red);box-shadow:0 0 14px var(--red-glow)}
+.finger.act2{opacity:1;box-shadow:0 0 0 2px var(--red)}
+.hand-label{font-size:.75rem;color:#9fb0d6;margin-top:4px}
+
+/* ---------- test custom ---------- */
+.custom-area{display:none;margin-bottom:12px}
+.custom-area.show{display:block}
+.custom-area textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:10px 12px;resize:vertical}
+
+/* ---------- free write ---------- */
+.free-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.free-tools .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.free-tools .sep{flex:1 1 0}
+.sym{font-family:var(--mono);font-size:1.15rem;min-width:40px}
+.fs-val{min-width:44px;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+#freeText{width:100%;min-height:58vh;background:var(--paper);color:var(--paper-ink);border:0;border-radius:var(--radius);padding:18px clamp(14px,3vw,28px);resize:vertical;line-height:1.6;font-family:var(--sans);display:block}
+.free-status{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;color:var(--ink-soft);font-size:.92rem}
+.free-status b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- progress ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+@media (max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.panel h3{margin-bottom:10px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:.88rem;color:var(--ink-soft);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.weak-list{display:grid;gap:8px}
+.weak-row{display:grid;grid-template-columns:44px 1fr 92px;gap:10px;align-items:center}
+.weak-row kbd{font-family:var(--mono);background:var(--paper);color:var(--paper-ink);border-radius:8px;height:36px;display:grid;place-items:center;font-size:1.2rem}
+.weak-row kbd.wide{font-size:.8rem;font-family:var(--sans);font-weight:700}
+.bar-track{height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;background:var(--red);border-radius:5px}
+.weak-row small{color:var(--ink-soft);text-align:right;font-variant-numeric:tabular-nums}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lesson-tile{text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:8px 10px;min-width:0}
+.lesson-tile b{display:block;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lesson-tile small{color:var(--ink-faint)}
+.lesson-tile.done{border-color:#3c9a6a;background:color-mix(in srgb,var(--surface-2) 80%,#3c9a6a)}
+.lesson-tile.done small{color:var(--ink-soft)}
+.empty{color:var(--ink-soft);padding:20px 0;text-align:center}
+
+/* ---------- guide ---------- */
+.guide{max-width:780px}
+.guide section{margin-bottom:30px}
+.guide h2{margin-bottom:10px}
+.guide p,.guide li{max-width:70ch}
+.guide ol,.guide ul{padding-left:22px}
+.guide li{margin-bottom:6px}
+.guide .kb-wrap{margin:14px 0}
+.ftable{width:100%;border-collapse:collapse;font-size:.95rem}
+.ftable td,.ftable th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ftable th{color:var(--ink-soft);font-weight:700}
+.ftable td.keys{font-family:var(--mono);font-size:1.05rem;letter-spacing:.06em}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px;background:var(--fc)}
+.note{border-left:4px solid var(--gold);background:var(--surface);padding:10px 14px;border-radius:0 10px 10px 0}
+
+footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:.88rem;padding:18px 0 28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--paper);color:var(--paper-ink);padding:10px 18px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#dasgal" aria-label="Арван хуруу — нүүр">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <b>Арван хуруу</b>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Хэсгүүд">
+      <button role="tab" data-view="practice" aria-selected="true">Дасгал</button>
+      <button role="tab" data-view="test" aria-selected="false"><span class="long">Хурдны тест</span><span class="short">Тест</span></button>
+      <button role="tab" data-view="free" aria-selected="false"><span class="long">Чөлөөт бичих</span><span class="short">Чөлөөт</span></button>
+      <button role="tab" data-view="progress" aria-selected="false">Явц</button>
+      <button role="tab" data-view="guide" aria-selected="false">Заавар</button>
+    </nav>
+    <div class="tools">
+      <label class="switch" title="Англи (латин) гарын товчийг монгол үсэг болгож буулгана. Компьютертаа монгол гар суулгасан бол унтрааж болно.">
+        <input type="checkbox" id="mapToggle"><span>Латин гарыг монгол болгох</span>
+      </label>
+      <button class="icon-btn" id="themeBtn" aria-label="Гэрэл, харанхуй горим солих" title="Гэрэл, харанхуй горим солих"></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ============ ДАСГАЛ ============ -->
+  <section class="view active" id="view-practice" aria-label="Дасгал">
+    <div class="bar">
+      <div class="lesson-pick">
+        <button class="btn sq" id="prevLesson" aria-label="Өмнөх хичээл" title="Өмнөх хичээл">‹</button>
+        <select id="lessonSelect" aria-label="Хичээл сонгох"></select>
+        <button class="btn sq" id="nextLesson" aria-label="Дараагийн хичээл" title="Дараагийн хичээл">›</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="stopToggle"> Зөв дартал хүлээх</label>
+      <button class="btn" id="restartLesson" title="Esc">Дахин эхлэх</button>
+    </div>
+    <div class="lesson-info" id="lessonInfo"></div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="pWpm">0</div><div class="l">үг/мин</div></div>
+      <div class="stat"><div class="v" id="pAcc">100%</div><div class="l">зөв</div></div>
+      <div class="stat"><div class="v" id="pErr">0</div><div class="l">алдаа</div></div>
+      <div class="stat"><div class="v" id="pProg">0%</div><div class="l">явц</div></div>
+    </div>
+    <div class="typebox" id="pBox">
+      <div class="text" aria-live="off"></div>
+      <textarea class="cap" aria-label="Шивэх талбар" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="focus-hint">Энд дарж шивж эхэлнэ үү</div>
+      <div class="result" role="dialog" aria-live="polite"></div>
+    </div>
+    <div class="hint" id="pHint"></div>
+    <div class="kb-wrap">
+      <div class="kb" id="pKb"></div>
+      <div class="hands" id="pHands"></div>
+    </div>
+  </section>
+
+  <!-- ============ ХУРДНЫ ТЕСТ ============ -->
+  <section class="view" id="view-test" aria-label="Хурдны тест">
+    <div class="bar">
+      <span class="ctl-label">Хугацаа</span>
+      <div class="seg" id="durSeg">
+        <button data-v="30">30 сек</button><button data-v="60">1 мин</button><button data-v="120">2 мин</button><button data-v="300">5 мин</button>
+      </div>
+      <span class="ctl-label">Текст</span>
+      <div class="seg" id="srcSeg">
+        <button data-v="words">Түгээмэл үг</button><button data-v="texts">Эх бичвэр</button><button data-v="custom">Өөрийн текст</button>
+      </div>
+    </div>
+    <div class="bar">
+      <label class="chk"><input type="checkbox" id="testHintToggle"> Дараагийн товчийг гар дээр харуулах</label>
+      <button class="btn" id="restartTest" title="Esc">Шинээр эхлэх</button>
+    </div>
+    <div class="custom-area" id="customArea">
+      <textarea id="customText" placeholder="Энд өөрийн текстээ бичих эсвэл буулгана уу. Дараа нь «Шинээр эхлэх» товч дарна."></textarea>
+    </div>
+    <div class="stats">
+      <div class="stat timer"><div class="v" id="tTime">1:00</div><div class="l">үлдсэн хугацаа</div></div>
+      <div class="stat"><div class="v" id="tWpm">0</div><div class="l">үг/мин</div></div>
+      <div class="stat"><div class="v" id="tAcc">100%</div><div class="l">зөв</div></div>
+      <div class="stat"><div class="v" id="tErr">0</div><div class="l">алдаа</div></div>
+    </div>
+    <div class="typebox small" id="tBox">
+      <div class="text" aria-live="off"></div>
+      <textarea class="cap" aria-label="Шивэх талбар" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="focus-hint">Энд дарж шивж эхэлнэ үү. Эхний товч дарахад цаг эхэлнэ.</div>
+      <div class="result" role="dialog" aria-live="polite"></div>
+    </div>
+    <div class="hint" id="tHint"></div>
+    <div class="kb-wrap" id="tKbWrap">
+      <div class="kb" id="tKb"></div>
+      <div class="hands" id="tHands"></div>
+    </div>
+  </section>
+
+  <!-- ============ ЧӨЛӨӨТ БИЧИХ ============ -->
+  <section class="view" id="view-free" aria-label="Чөлөөт бичих">
+    <div class="free-tools">
+      <div class="grp" aria-label="Үсгийн хэмжээ">
+        <button class="btn sq" id="fsDown" aria-label="Үсгийг жижигрүүлэх">А−</button>
+        <span class="fs-val" id="fsVal">20</span>
+        <button class="btn sq" id="fsUp" aria-label="Үсгийг томруулах">А+</button>
+      </div>
+      <div class="grp" aria-label="Гарт байхгүй тэмдэгт">
+        <button class="btn sym" data-ins="!">!</button>
+        <button class="btn sym" data-ins="(">(</button>
+        <button class="btn sym" data-ins=")">)</button>
+        <button class="btn sym" data-ins="«">«</button>
+        <button class="btn sym" data-ins="»">»</button>
+      </div>
+      <span class="sep"></span>
+      <div class="grp">
+        <button class="btn" id="copyBtn">Хуулах</button>
+        <button class="btn" id="dlBtn">Татах</button>
+        <button class="btn" id="clearBtn">Цэвэрлэх</button>
+        <button class="btn" id="undoBtn" disabled>Буцаах</button>
+      </div>
+    </div>
+    <textarea id="freeText" spellcheck="false" placeholder="Энд чөлөөтэй бичээрэй. Бичсэн зүйл тань автоматаар хадгалагдана."></textarea>
+    <div class="free-status">
+      <span>Үг: <b id="fWords">0</b></span>
+      <span>Тэмдэгт: <b id="fChars">0</b></span>
+      <span id="fSaved">Автоматаар хадгалагдана</span>
+    </div>
+  </section>
+
+  <!-- ============ ЯВЦ ============ -->
+  <section class="view" id="view-progress" aria-label="Явц">
+    <h2>Таны явц</h2>
+    <div class="cards">
+      <div class="stat"><div class="v" id="sDone">0</div><div class="l">дууссан хичээл</div></div>
+      <div class="stat"><div class="v" id="sBest">0</div><div class="l">шилдэг хурд, үг/мин</div></div>
+      <div class="stat"><div class="v" id="sAcc">–</div><div class="l">дундаж зөв (сүүлийн 10)</div></div>
+      <div class="stat"><div class="v" id="sTime">0 мин</div><div class="l">нийт дасгал хийсэн</div></div>
+    </div>
+    <div class="panel chart">
+      <h3>Хурдны график</h3>
+      <div id="chart"></div>
+      <div class="legend"><span><i style="background:#8fc1f5"></i>Хичээл</span><span><i style="background:var(--gold)"></i>Хурдны тест</span></div>
+    </div>
+    <div class="panel">
+      <h3>Хамгийн их алддаг үсэг</h3>
+      <div id="weakList" class="weak-list"></div>
+      <div style="margin-top:14px"><button class="btn primary" id="weakBtn">Сул үсгээ давтах</button></div>
+    </div>
+    <div class="panel">
+      <h3>Хичээлүүд</h3>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </div>
+    <button class="btn" id="resetBtn">Явцыг бүхэлд нь устгах</button>
+  </section>
+
+  <!-- ============ ЗААВАР ============ -->
+  <section class="view guide" id="view-guide" aria-label="Заавар">
+    <section>
+      <h2>Гол эгнээ</h2>
+      <p>Арван хуруугаар шивэхийн үндэс бол гол эгнээ. Зүүн гарын дөрвөн хуруу <b>Й Ы Б Ө</b>, баруун гарынх <b>Р О Л Д</b> товч дээр байрлана. Хоёр эрхий хуруу зай авах товч дээр хөнгөн тавигдана.</p>
+      <p><b>Ө</b> болон <b>Р</b> товч дээр жижиг товгор бий. Гараа харалгүйгээр долоовор хуруугаа энэ хоёр товгор дээр тавьж, байрлалаа олно. Товч бүрийг дарсны дараа хуруу гол эгнээндээ буцаж ирнэ.</p>
+      <div class="kb-wrap"><div class="kb static" id="gKb"></div><div class="hands" id="gHands"></div></div>
+    </section>
+    <section>
+      <h2>Хуруу бүрийн товч</h2>
+      <p>Гар дээрх өнгө нь тухайн товчийг дарах хурууг заана. Доорх хүснэгтэд хуруу бүрийн товчийг жагсаав.</p>
+      <table class="ftable" id="fingerTable"></table>
+    </section>
+    <section>
+      <h2>Shift ашиглах</h2>
+      <ul>
+        <li>Том үсэг бичихдээ <b>эсрэг гарын</b> чигчий хуруугаар Shift дарна. Жишээ нь «Р» бичих бол зүүн Shift дарж, баруун долоовор хуруугаар Р товчийг дарна.</li>
+        <li>Зүүн гарын товчийг баруун Shift-тэй, баруун гарын товчийг зүүн Shift-тэй хослуулна.</li>
+        <li>Монгол гарт тоо <b>Shift-тэй</b> гарна. Shift-гүй дарахад тооны эгнээнээс = № - " ₮ : . _ , % ? е щ гарна.</li>
+        <li>Цэг (.), таслал (,), асуултын тэмдэг (?) Shift-гүй бичигдэнэ.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Зөв суулт</h2>
+      <ul>
+        <li>Нуруугаа тэгш барьж, хоёр хөлөө шалан дээр тавина.</li>
+        <li>Тохойгоо 90 орчим градус нугалж, мөрөө сулла.</li>
+        <li>Дэлгэцийн дээд хэсэг нүдний түвшинд, 50–70 см зайтай байна.</li>
+        <li>Бугуйгаа ширээн дээр дарж тулгахгүй, хуруугаа бага зэрэг бөхийлгөнө.</li>
+        <li>30–45 минут тутамд богино завсарлага аваарай.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Хэрхэн дадлага хийх вэ</h2>
+      <ol>
+        <li>Гараа бүү хар. Дэлгэц дээрх гар, хурууны зургийг харж товчоо ол.</li>
+        <li>Эхлээд зөв бичих, дараа нь хурд. Зөв бичилт 90%-иас дээш бол хичээл дууссанд тооцогдоно.</li>
+        <li>Алдаа их гарвал «Зөв дартал хүлээх» горимыг асаа. Зөв товч дартал текст урагшлахгүй.</li>
+        <li>Өдөр бүр 15–20 минут тогтмол дасгал хийх нь нэг өдөр олон цаг хийснээс үр дүнтэй.</li>
+        <li>«Явц» хэсгээс хамгийн их алддаг үсгээ хараад «Сул үсгээ давтах» товчоор тусгайлан давт.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Компьютерийн гарын тохиргоо</h2>
+      <p class="note">«Латин гарыг монгол болгох» асаалттай үед таны компьютер англи гартай байсан ч товчийн байрлалаар нь монгол үсэг гарна. Хэрэв Windows эсвэл macOS дээрээ монгол (кирилл) гар суулгаж ашигладаг бол энэ тохиргоог унтрааж болно.</p>
+      <p>Windows дээр монгол гар нэмэх: Тохиргоо → Цаг ба хэл → Хэл ба бүс → Хэл нэмэх → Монгол хэл. Хэл солихдоо Win + Space дарна.</p>
+      <p>Товчлол: <b>Esc</b> дарвал дахин эхэлнэ. Хичээл дуусахад <b>Enter</b> дарвал дараагийн хичээл рүү шилжинэ.</p>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Бүртгэл, төлбөр, зар сурталчилгаа байхгүй. Таны явц зөвхөн энэ төхөөрөмжийн хөтөч дотор хадгалагдана.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* =================== Хадгалалт =================== */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const settings = Object.assign({ theme: 'dark', map: true, stop: false, lesson: null, dur: 60, src: 'words', custom: '', fs: 20, testHint: true }, LS.get('ah_settings', {}));
+const saveSettings = () => LS.set('ah_settings', settings);
+const progress = Object.assign({ lessons: {}, history: [], keys: {}, time: 0 }, LS.get('ah_progress', {}));
+const saveProgress = () => LS.set('ah_progress', progress);
+
+/* =================== Гарын байрлал (ФЦУЖЭН) =================== */
+const LAYOUT = {
+  Backquote: ['=', '+'], Digit1: ['№', '1'], Digit2: ['-', '2'], Digit3: ['"', '3'], Digit4: ['₮', '4'], Digit5: [':', '5'],
+  Digit6: ['.', '6'], Digit7: ['_', '7'], Digit8: [',', '8'], Digit9: ['%', '9'], Digit0: ['?', '0'], Minus: ['е', 'Е'], Equal: ['щ', 'Щ'],
+  KeyQ: ['ф', 'Ф'], KeyW: ['ц', 'Ц'], KeyE: ['у', 'У'], KeyR: ['ж', 'Ж'], KeyT: ['э', 'Э'], KeyY: ['н', 'Н'], KeyU: ['г', 'Г'],
+  KeyI: ['ш', 'Ш'], KeyO: ['ү', 'Ү'], KeyP: ['з', 'З'], BracketLeft: ['к', 'К'], BracketRight: ['ъ', 'Ъ'], Backslash: ['\\', '|'],
+  KeyA: ['й', 'Й'], KeyS: ['ы', 'Ы'], KeyD: ['б', 'Б'], KeyF: ['ө', 'Ө'], KeyG: ['а', 'А'], KeyH: ['х', 'Х'], KeyJ: ['р', 'Р'],
+  KeyK: ['о', 'О'], KeyL: ['л', 'Л'], Semicolon: ['д', 'Д'], Quote: ['п', 'П'],
+  KeyZ: ['я', 'Я'], KeyX: ['ч', 'Ч'], KeyC: ['ё', 'Ё'], KeyV: ['с', 'С'], KeyB: ['м', 'М'], KeyN: ['и', 'И'], KeyM: ['т', 'Т'],
+  Comma: ['ь', 'Ь'], Period: ['в', 'В'], Slash: ['ю', 'Ю'],
+  Space: [' ', ' ']
+};
+const LATIN = { KeyQ: 'Q', KeyW: 'W', KeyE: 'E', KeyR: 'R', KeyT: 'T', KeyY: 'Y', KeyU: 'U', KeyI: 'I', KeyO: 'O', KeyP: 'P', BracketLeft: '[', BracketRight: ']',
+  KeyA: 'A', KeyS: 'S', KeyD: 'D', KeyF: 'F', KeyG: 'G', KeyH: 'H', KeyJ: 'J', KeyK: 'K', KeyL: 'L', Semicolon: ';', Quote: "'",
+  KeyZ: 'Z', KeyX: 'X', KeyC: 'C', KeyV: 'V', KeyB: 'B', KeyN: 'N', KeyM: 'M', Comma: ',', Period: '.', Slash: '/' };
+const ROWS = [
+  [['Backquote'], ['Digit1'], ['Digit2'], ['Digit3'], ['Digit4'], ['Digit5'], ['Digit6'], ['Digit7'], ['Digit8'], ['Digit9'], ['Digit0'], ['Minus'], ['Equal'], ['Backspace', 2]],
+  [['Tab', 1.5], ['KeyQ'], ['KeyW'], ['KeyE'], ['KeyR'], ['KeyT'], ['KeyY'], ['KeyU'], ['KeyI'], ['KeyO'], ['KeyP'], ['BracketLeft'], ['BracketRight'], ['Backslash', 1.5]],
+  [['CapsLock', 1.75], ['KeyA'], ['KeyS'], ['KeyD'], ['KeyF'], ['KeyG'], ['KeyH'], ['KeyJ'], ['KeyK'], ['KeyL'], ['Semicolon'], ['Quote'], ['Enter', 2.25]],
+  [['ShiftLeft', 2.25], ['KeyZ'], ['KeyX'], ['KeyC'], ['KeyV'], ['KeyB'], ['KeyN'], ['KeyM'], ['Comma'], ['Period'], ['Slash'], ['ShiftRight', 2.75]],
+  [['_s1', 4.25], ['Space', 6.5], ['_s2', 4.25]]
+];
+const MOD_LABEL = { Backspace: '⌫', Tab: 'Tab', CapsLock: 'Caps', Enter: 'Enter', ShiftLeft: 'Shift', ShiftRight: 'Shift', Space: '' };
+const HOME = new Set(['KeyF', 'KeyJ']);
+
+const FINGER = {};
+const setF = (f, codes) => codes.split(' ').forEach(c => FINGER[c] = f);
+setF('lp', 'Backquote Digit1 Tab KeyQ CapsLock KeyA ShiftLeft KeyZ');
+setF('lr', 'Digit2 KeyW KeyS KeyX');
+setF('lm', 'Digit3 KeyE KeyD KeyC');
+setF('li', 'Digit4 Digit5 KeyR KeyT KeyF KeyG KeyV KeyB');
+setF('ri', 'Digit6 Digit7 KeyY KeyU KeyH KeyJ KeyN KeyM');
+setF('rm', 'Digit8 KeyI KeyK Comma');
+setF('rr', 'Digit9 KeyO KeyL Period');
+setF('rp', 'Digit0 Minus Equal Backspace KeyP BracketLeft BracketRight Backslash Semicolon Quote Enter Slash ShiftRight');
+setF('th', 'Space');
+const FINGER_NAME = { lp: 'зүүн гарын чигчий', lr: 'зүүн гарын ядам', lm: 'зүүн гарын дунд', li: 'зүүн гарын долоовор',
+  ri: 'баруун гарын долоовор', rm: 'баруун гарын дунд', rr: 'баруун гарын ядам', rp: 'баруун гарын чигчий', th: 'эрхий' };
+
+const CHAR2KEY = {};
+for (const [code, [n, s]] of Object.entries(LAYOUT)) {
+  if (!(n in CHAR2KEY)) CHAR2KEY[n] = { code, shift: false };
+  if (s !== n && !(s in CHAR2KEY)) CHAR2KEY[s] = { code, shift: true };
+}
+const isLetter = ch => ch.toLowerCase() !== ch.toUpperCase();
+const shiftFor = code => (FINGER[code] || 'r')[0] === 'l' ? 'ShiftRight' : 'ShiftLeft';
+
+function mapKey(e) {
+  const pair = LAYOUT[e.code];
+  if (!pair) return null;
+  let shift = e.shiftKey;
+  const caps = e.getModifierState && e.getModifierState('CapsLock');
+  if (caps && isLetter(pair[0])) shift = !shift;
+  return shift ? pair[1] : pair[0];
+}
+
+/* =================== Үгсийн сан =================== */
+// Бүх үг жинхэнэ монгол үг. Хичээл бүр зөвхөн үзсэн үсгээс бүтсэн үгийг автоматаар сонгоно.
+const DICT = [...new Set(`
+өр өөр ал ар алаа араа лаа арал од ор ол одоо доор доод дор орд дал дар далд дараа ардаа өдөр өөрөө дөрөө орлоо алдаа алдар доллар
+хар хол хор хоол ах ахаа хөдөө халаа хаалаа олох орох хадах харах бар бол болох бодол бодох бөөр бал бараа бороо бах ахлах бөх хөөрөх хөдлөх харлах хоолоо хөөх бодлоо
+эх эр нар нэр энэ нэрээ онол эрэл нөхөр нэлээд хэн хэр хэл хэлэх бэлэн эрх энд өнөөдөр хана хаан далан олон хөөрхөн өндөр хэдэн ан нөхөд эндээ өнөө
+ой ойр хойд далай байх байр байдал хоолой нохой бий хайр хайрлах хоолны нарны олны ардын байрны далайн ойн
+гар гэр нэг гол гэрэл гэх гэнэ гэхдээ ул уул улаан нуур уйлах унах уух хурал буудал дуу дуулах хаалга гахай буурал булаг нуруу луу агаар гадаа ногоо ногоон өглөө өгөх ойлгох болгох дугаар гараа гэрээ
+үг үнэн үүл үнэ үхэр үүр шар шөнө шөл шуудан шүд шулуун шагнал хүн хүү хүүхэд дүү гүү үүд бүх бүр хүрэх гүйх үлдэх үдэш бүгд нүд нүүр шүүх өнгө дүүрэг хүрэл багш нүүдэл хуушуур буу өнгөрөх үйл
+ирэх их тэр тэнд тэнгэр тал тарих тоо тоглох тэрэг та тэд ихэр дотор тэгээд түүх төрөл төрөх унших шинэ ширээ бид дэлгүүр үнэтэй холбоо гэрт хүнд алт алтан дэлхий итгэл хот нийт хариулт гурил ширүүн ирээдүй тайлбар дуртай урт богино хурдан удаан өдрийн бүтэн тойрог хүйтэн дулаан гэрийн уулын голын тэрээр халуун газар инээх эрт
+ус сар сайн ном мөрөн монгол мод мал сурах мэдэх мэргэн мах сүү сүм сонсох сонин сэтгэл сайхан салхи сандал мөнгө манай миний тэмээ эмээ маргааш сум аймаг үсэг эмнэлэг тосгон уламжлал мэнд тэмдэг мөрөөдөл асуулт асуух хоосон сэтгүүл мэдээ мэдээлэл мэдлэг сүүлд маш хамт хамгийн гэсэн болсон байсан ирсэн өмнө өмсөх мөр төсөл сонголт солонго нисэх мөс дасгал дасах сайтар амар амрах сэрэх унтах гарах суух босох тоолох хамгаалах хүмүүс наадам муур талх хамар ам машин бага хаана сэрүүн
+ээж жил жижиг зам зураг зун зуу зуух загас заах зүүн зүрх жимс жаахан гудамж найз зах зогсох залуу мэдээж жишээ ажил ажилтан уншиж ирж хөгжим хэмжээ тусламж зорилго зурах заримдаа азтай үзэх үзэсгэлэн зөөлөн зохиол мэргэжил гэж байж орж гарж болж хэзээ бүжиг
+чи чимээ чадах чанар чухал чулуу чөлөө аав өвөө гурав дөрөв таван тав долоо найм арав зургаа өвөл хавар намар вэ бичих бичиг сурагч малчин бичвэр хэвлэл авах давс орчин ачаа өчигдөр бөмбөг зөв зөвхөн хувь зочин өвчин эмч жолооч тоглогч зохиолч давтах дэвтэр харандаа хичээл хичээх чих гэвч өвс хувийн товч тавих тэвчээр хуучин эгч яаж
+цаг цас цэцэг цай цагаан цэнхэр морь хонь хувцас цонх цэрэг цус цөөн ганц аль оньсого нь амьтан амьдрал тоть цаас хуваарь сургууль дэлгэц онгоц цэвэр цэцэрлэг цэг таслал өрөө хэцүү амьд говь сонирхол хүч хүчтэй үнэгүй цахим цахилгаан ихэвчлэн тэнцүү арьс тарвас хорь гуч дөч тавь
+явах яах яагаад яриа ярих ямаа яг яс ес ерөөл ерэн ер бие сая мянга ялгаа уяа яаралтай аялал аялах даяар наян жаран ертөнц ерөнхий ядуу ялалт хялбар хямд аяга баяр баярлалаа баян баяртай эерэг тест
+юм юу хоёр ёс соёл ёроол оюун оюутан аюул аюулгүй гоё хоёулаа ёстой ёслол бөмбөлөг зураач юмс
+кино компьютер клуб банк парк пүрэв спорт такси километр пицца компани автобус робот оркестр лекц пальто паспорт пүүс пянз програм карт
+физик кофе футбол телефон фото фермер файл фильм фонт цифр борщ плащ
+явъя авъя харъя суръя өгъё үзъе сонсъё тавъя
+`.trim().split(/\s+/))];
+
+const COMMON = `би чи та бид тэр энэ нэг хоёр гурав өдөр цаг жил хүн гэр ус ном ажил сайн их бага шинэ хуучин том жижиг хурдан удаан зөв гэж байна байсан болно хийх явах ирэх үзэх мэдэх хэлэх бичих унших сурах өгөх авах хамт маш бүх олон юу хэн хаана хэзээ яагаад яаж гэвч тэгээд одоо маргааш өчигдөр өнөөдөр эрт орой өглөө үдэш шөнө гэрт гадаа дотор дээр доор ойр хол монгол хэл үг үсэг хичээл багш сурагч сургууль найз ээж аав ах эгч дүү хүүхэд нар сар од тэнгэр газар уул гол нуур мод цэцэг өвс мал морь хонь үхэр тэмээ ямаа нохой муур хоол цай сүү мах талх нүд чих хамар ам гар хөл зүрх сэтгэл хайр баяр инээх дуу бүжиг тоглох спорт хот улс дэлхий агаар дулаан хүйтэн халуун сэрүүн хүч зам машин автобус онгоц утас компьютер кино зураг өнгө улаан цагаан хар шар ногоон цэнхэр`.split(/\s+/);
+
+const NAMES = 'Монгол Улаанбаатар Дархан Эрдэнэт Хөвсгөл Орхон Сэлэнгэ Туул Хэнтий Алтай Хангай Говь Чингис Бат Болд Сараа Төмөр Нараа Оюун Ганаа Дорж Цэцэг Мөнх Баяр Есүхэй Өлзий Ховд Увс Завхан Дорнод Сүхбаатар Даваа Мягмар Лхагва Пүрэв Баасан Бямба Ням Энх Үүрийн Ялалт Ёндон'.split(' ');
+const NAME_PHRASES = ['Монгол Улс', 'Улаанбаатар хот', 'Хөвсгөл нуур', 'Их Богд уул', 'Орхон гол', 'Хархорум хот', 'Туул гол', 'Сүхбаатар талбай',
+  'Бат маргааш ирнэ', 'Сараа ном уншиж байна', 'Болд багш болно', 'Нараа Дархан руу явна', 'Мөнх сургуульдаа явлаа', 'Оюун зураг зурж байна',
+  'Төмөр морь унана', 'Ганаа Эрдэнэт хотод амьдардаг', 'Дорж Говь руу аялна', 'Өлзий Хэнтий аймгийн хүн', 'Энх Ховд хотод ажилладаг', 'Цэцэг Увс нуурыг үзсэн'];
+const PUNCT1 = ['Өнөөдөр цаг агаар сайхан байна.', 'Би ном, дэвтэр, харандаа авсан.', 'Ээж хоол хийж, аав цай чанав.', 'Өглөө эрт босож, дасгал хийлээ.',
+  'Бид хичээлээ хийгээд, гадаа тогллоо.', 'Зун дулаан, өвөл хүйтэн байдаг.', 'Тэр хурдан, зөв бичдэг.', 'Уул, ус, тал нутаг сайхан.',
+  'Монгол хэл баян, гоё хэл.', 'Хүүхдүүд дуулж, бүжиглэв.', 'Цас орж, салхи салхилав.', 'Бид гэртээ ирээд, цай уулаа.'];
+const PUNCT2 = ['Сайн байна уу? Сайн, та сайн уу?', 'Чи хаана явж байна вэ?', 'Багш: "Номоо нээгээрэй" гэв.', 'Энэ юу вэ? Энэ бол ном.',
+  'Улаанбаатар - Монгол Улсын нийслэл.', 'Бид "Хөх тэнгэр" дууг дуулсан.', 'Хэдэн цаг болж байна вэ?', 'Жагсаалт: ном, дэвтэр, үзэг.',
+  'Ах маань "Маргааш ирнэ" гэлээ.', 'Та яагаад инээж байна вэ?', 'Анхаар: зам хальтиргаатай.', 'Ээж "Хоолоо идээрэй" гэж хэлэв.'];
+const DIGIT_SENT = ['Манай анги 32 сурагчтай.', 'Би 2010 онд төрсөн.', 'Энэ ном 15000₮ үнэтэй.', 'Монгол Улс 21 аймагтай.', 'Нэг жил 12 сар, 365 өдөртэй.',
+  'Шалгалтад 95% зөв бичлээ.', '№3 автобус 7:30 цагт ирнэ.', '2+3=5, 10+10=20.', 'Наадам 7 сарын 11-нд эхэлдэг.', 'Нэг цаг 60 минут, нэг минут 60 секунд.',
+  'Талх 2500₮, сүү 3800₮ байна.', 'Хурд 40% нэмэгдлээ.'];
+const TEXTS = [
+  'Монгол орон уул, тал, говь, ой, нуураар баян. Зун нь дулаан, өвөл нь хүйтэн. Малчид дөрвөн улиралд малаа хариулж, нүүдэллэн амьдардаг.',
+  'Гараа харалгүй бичих нь эхэндээ хэцүү санагдана. Гэвч өдөр бүр арван таван минут дасгал хийвэл хурд аажмаар нэмэгдэнэ. Хамгийн гол нь зөв хуруугаар, тайван бичих явдал юм.',
+  'Өглөө эрт босоод цонхоор харахад цас орж байлаа. Хүүхдүүд гадаа гарч цасан хүн хийн тоглов. Ээж тэдэнд халуун цай, боов бэлдэж өгөв.',
+  'Ном унших нь хүний оюун ухааныг тэлдэг. Сайн ном шинэ санаа өгч, бусдыг ойлгоход тусалдаг. Тиймээс өдөр бүр ядаж хэдэн хуудас ном уншиж хэвших хэрэгтэй.',
+  'Наадам бол монголчуудын хамгийн том баяр. Бөх барилдаж, морь уралдаж, сур харвана. Хүмүүс гэр бүлээрээ цугларч, хуушуур идэн баярыг тэмдэглэдэг.',
+  'Технологи хурдацтай хөгжиж байна. Өнөөдөр хүмүүс утсаараа мэдээ уншиж, худалдаа хийж, хол байгаа ойр дотныхонтойгоо ярьдаг. Гэвч дэлгэцийн өмнө хэт удаан суух нь эрүүл мэндэд муу.',
+  'Хөвсгөл нуур Монголын хойд хэсэгт оршдог. Ус нь маш тунгалаг тул ёроол нь харагддаг. Зуны улиралд олон жуулчин ирж, нуурын эрэг дээр амарч, загас барьдаг.',
+  'Багш маань бидэнд алдаа гаргахаас бүү ай гэж хэлдэг. Алдаа бол суралцахын нэг хэсэг. Алдаагаа ойлгож засвал дараагийн удаа илүү сайн болно.'
+];
+const TEXT_TITLES = ['Монгол орон', 'Дасгалын нууц', 'Өвлийн өглөө', 'Ном унших', 'Наадам'];
+
+const rand = n => Math.floor(Math.random() * n);
+const pick = a => a[rand(a.length)];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rand(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+/* =================== Хичээлүүд =================== */
+const STEPS = [['ө', 'р'], ['а', 'л'], ['о', 'д'], ['х', 'б'], ['н', 'э'], ['й', 'ы'], ['г', 'у'], ['ү', 'ш'], ['и', 'т'], ['с', 'м'],
+  ['ж', 'з'], ['ч', 'в'], ['ц', 'ь'], ['я', 'е'], ['ю', 'ё'], ['к', 'п'], ['ф', 'щ'], ['ъ']];
+const LESSONS = [];
+{
+  const allowed = new Set();
+  STEPS.forEach((letters, i) => {
+    letters.forEach(l => allowed.add(l));
+    LESSONS.push({ id: 'L' + (i + 1), group: 'Үсэг', title: `${i + 1}. ${letters.map(l => l.toUpperCase()).join(', ')} үсэг`, kind: 'letters', newLetters: letters, allowed: new Set(allowed) });
+  });
+}
+LESSONS.push({ id: 'C1', group: 'Том үсэг', title: 'Том үсэг: хүн, газрын нэр', kind: 'caps1' });
+LESSONS.push({ id: 'C2', group: 'Том үсэг', title: 'Том үсэг: нэртэй өгүүлбэр', kind: 'caps2' });
+LESSONS.push({ id: 'P1', group: 'Цэг таслал', title: 'Цэг ба таслал', kind: 'punct1' });
+LESSONS.push({ id: 'P2', group: 'Цэг таслал', title: 'Асуулт, хашилт, хоёр цэг', kind: 'punct2' });
+LESSONS.push({ id: 'D1', group: 'Тоо', title: 'Тоо: 0–9', kind: 'digits1' });
+LESSONS.push({ id: 'D2', group: 'Тоо', title: 'Тоо, ₮, %, №', kind: 'digits2' });
+TEXT_TITLES.forEach((t, i) => LESSONS.push({ id: 'T' + (i + 1), group: 'Бүтэн бичвэр', title: 'Бичвэр: ' + t, kind: 'text', text: TEXTS[i] }));
+
+const KIND_DESC = {
+  caps1: 'Том үсгийг эсрэг гарын чигчий хуруугаар Shift дарж бичнэ.',
+  caps2: 'Нэрийн эхний үсгийг томоор бичнэ. Shift-ийг эсрэг гараараа дараарай.',
+  punct1: 'Цэг (.) ба таслал (,) тооны эгнээнд Shift-гүй байрладаг. Цэгийг баруун долоовор, таслалыг баруун дунд хуруугаар дарна.',
+  punct2: 'Асуултын тэмдэг (?), хашилт ("), хоёр цэг (:), зураас (-) тооны эгнээнд Shift-гүй байна.',
+  digits1: 'Энэ гарт тоо Shift-тэй гарна. Эсрэг гарын Shift-ийг ашиглаарай.',
+  digits2: 'Тоо Shift-тэй, ₮ % № тэмдэг Shift-гүй бичигдэнэ.',
+  text: 'Бүтэн бичвэр. Тайван, жигд хэмнэлээр бичээрэй.',
+  weak: 'Таны хамгийн их алддаг үсгүүдийг агуулсан үгс.'
+};
+
+function genLesson(L) {
+  switch (L.kind) {
+    case 'letters': {
+      const pool = DICT.filter(w => [...w].every(c => L.allowed.has(c)));
+      const fresh = pool.filter(w => L.newLetters.some(l => w.includes(l)));
+      const n = L.id === 'L1' ? 18 : 26;
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const src = (Math.random() < 0.65 || pool.length === fresh.length) ? fresh : pool;
+        let w, t = 0;
+        do { w = pick(src); } while (w === out[out.length - 1] && t++ < 6);
+        out.push(w);
+      }
+      return out.join(' ');
+    }
+    case 'caps1': return shuffle(NAMES).slice(0, 20).join(' ');
+    case 'caps2': return shuffle(NAME_PHRASES).slice(0, 7).join(' ');
+    case 'punct1': return shuffle(PUNCT1).slice(0, 6).join(' ');
+    case 'punct2': return shuffle(PUNCT2).slice(0, 6).join(' ');
+    case 'digits1': {
+      const out = [];
+      for (let i = 0; i < 24; i++) { const len = 1 + rand(4); let s = ''; for (let j = 0; j < len; j++) s += rand(10); out.push(s); }
+      return out.join(' ');
+    }
+    case 'digits2': return shuffle(DIGIT_SENT).slice(0, 5).join(' ');
+    case 'text': return L.text;
+    case 'weak': return L.textGen();
+  }
+  return '';
+}
+
+/* =================== Гар зурах =================== */
+function buildKeyboard(el, handsEl, opts = {}) {
+  const keys = {};
+  el.innerHTML = '';
+  ROWS.forEach(row => {
+    const r = document.createElement('div');
+    r.className = 'kb-row';
+    row.forEach(([code, w = 1]) => {
+      const k = document.createElement('div');
+      k.style.setProperty('--w', w);
+      if (code.startsWith('_')) { k.className = 'key spacer'; r.appendChild(k); return; }
+      k.className = 'key f-' + (FINGER[code] || 'th');
+      k.dataset.code = code;
+      const pair = LAYOUT[code];
+      if (pair && code !== 'Space') {
+        const [n, s] = pair;
+        if (isLetter(n)) k.innerHTML = `<span class="m">${n}</span>` + (LATIN[code] ? `<span class="lt">${LATIN[code]}</span>` : '');
+        else k.innerHTML = `<span class="s">${esc(s)}</span><span class="m">${esc(n)}</span>`;
+      } else {
+        k.classList.add('mod');
+        k.textContent = MOD_LABEL[code] ?? '';
+      }
+      if (HOME.has(code)) k.classList.add('home');
+      keys[code] = k;
+      r.appendChild(k);
+    });
+    el.appendChild(r);
+  });
+  const fingers = {};
+  if (handsEl) {
+    handsEl.innerHTML = '';
+    [['l', ['lp', 'lr', 'lm', 'li', 'th'], 'Зүүн гар'], ['r', ['th', 'ri', 'rm', 'rr', 'rp'], 'Баруун гар']].forEach(([side, list, label]) => {
+      const h = document.createElement('div'); h.className = 'hand';
+      const f = document.createElement('div'); f.className = 'fingers';
+      list.forEach(id => {
+        const d = document.createElement('div');
+        d.className = 'finger f-' + id + (id === 'th' ? ' thumb' : '');
+        d.dataset.f = id;
+        f.appendChild(d);
+        (fingers[id] = fingers[id] || []).push(d);
+      });
+      h.appendChild(f);
+      const p = document.createElement('div'); p.className = 'palm'; h.appendChild(p);
+      const lb = document.createElement('div'); lb.className = 'hand-label'; lb.textContent = label; h.appendChild(lb);
+      handsEl.appendChild(h);
+    });
+  }
+  const kb = { el, keys, fingers, lastNext: [] };
+  if (opts.onPress) {
+    el.addEventListener('pointerdown', e => {
+      const k = e.target.closest('.key');
+      if (!k || !k.dataset.code) return;
+      e.preventDefault();
+      opts.onPress(k.dataset.code);
+    });
+  }
+  return kb;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function highlightNext(kb, ch) {
+  kb.lastNext.forEach(x => x.classList.remove('next', 'act', 'act2'));
+  kb.lastNext = [];
+  if (ch == null) return null;
+  const info = CHAR2KEY[ch];
+  if (!info) return null;
+  const add = (el, cls) => { if (el) { el.classList.add(cls); kb.lastNext.push(el); } };
+  add(kb.keys[info.code], 'next');
+  const f = FINGER[info.code];
+  (kb.fingers[f] || []).forEach(el => add(el, 'act'));
+  if (info.shift) {
+    const sh = shiftFor(info.code);
+    add(kb.keys[sh], 'next');
+    (kb.fingers[FINGER[sh]] || []).forEach(el => add(el, 'act2'));
+  }
+  return info;
+}
+function flashKey(kb, code, ok) {
+  const k = kb && kb.keys[code];
+  if (!k) return;
+  k.classList.add('press');
+  if (!ok) k.classList.add('wrong');
+  setTimeout(() => k.classList.remove('press', 'wrong'), ok ? 110 : 260);
+}
+function hintHTML(ch) {
+  if (ch == null) return '';
+  const info = CHAR2KEY[ch];
+  if (ch === ' ') return 'Дараагийн: <kbd>зай</kbd> <span>эрхий хуруугаар зай авах товч</span>';
+  if (!info) return `Дараагийн: <kbd>${esc(ch)}</kbd> <span>энэ тэмдэгт гарт байхгүй, дурын товч дарж алгасна</span>`;
+  let s = `Дараагийн: <kbd>${esc(ch)}</kbd> <span><strong>${FINGER_NAME[FINGER[info.code]]} хуруу</strong>`;
+  if (info.shift) s += `, ${shiftFor(info.code) === 'ShiftLeft' ? 'зүүн' : 'баруун'} Shift дарна`;
+  if (settings.map && LATIN[info.code]) s += ` <span class="muted">(латин гарт ${LATIN[info.code]})</span>`;
+  return s + '</span>';
+}
+
+/* =================== Шивэх хөдөлгүүр =================== */
+function recordKey(exp, ok) {
+  const k = exp.toLowerCase();
+  const r = progress.keys[k] || (progress.keys[k] = [0, 0]);
+  if (ok) r[0]++; else r[1]++;
+}
+
+class Typer {
+  constructor(box, o) {
+    this.box = box; this.o = o;
+    this.view = $('.text', box);
+    this.cap = $('.cap', box);
+    this.res = $('.result', box);
+    box.addEventListener('mousedown', e => {
+      if (e.target.closest('.result')) return;
+      e.preventDefault(); this.focus();
+    });
+    box.addEventListener('touchend', e => { if (!e.target.closest('.result')) this.focus(); });
+    this.cap.addEventListener('keydown', e => this.keydown(e));
+    this.cap.addEventListener('input', () => {
+      const v = this.cap.value; this.cap.value = '';
+      for (const ch of v) if (ch !== '\n' && ch !== '\r') this.input(ch);
+    });
+    this.cap.addEventListener('focus', () => box.classList.add('focused'));
+    this.cap.addEventListener('blur', () => box.classList.remove('focused'));
+    this.load('');
+  }
+  focus() { this.cap.focus({ preventScroll: true }); }
+  load(text) {
+    Object.assign(this, { text, pos: 0, typed: [], errSet: new Set(), keys: 0, goodKeys: 0, goodChars: 0, errors: 0, t0: 0, t1: 0, done: false });
+    this.view.innerHTML = ''; this.spans = [];
+    this.append(text);
+    this.view.scrollTop = 0;
+    this.box.classList.remove('showing-result');
+    this.paint(0);
+    this.o.onUpdate && this.o.onUpdate(this);
+  }
+  append(str) {
+    const frag = document.createDocumentFragment();
+    let word = null;
+    for (const ch of str) {
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = ch;
+      if (ch === ' ') { s.classList.add('sp'); word = null; frag.appendChild(s); }
+      else {
+        if (!word) { word = document.createElement('span'); word.className = 'w'; frag.appendChild(word); }
+        word.appendChild(s);
+      }
+      this.spans.push(s);
+    }
+    this.view.appendChild(frag);
+  }
+  extend(str) { this.text += str; this.append(str); }
+  keydown(e) {
+    if (e.isComposing) return;
+    if (e.ctrlKey || e.metaKey || (e.altKey && !(e.getModifierState && e.getModifierState('AltGraph')))) return;
+    if (e.key === 'Escape') { e.preventDefault(); this.o.onRestart && this.o.onRestart(); return; }
+    if (this.done) {
+      if (e.key === 'Enter') { e.preventDefault(); this.o.onEnter && this.o.onEnter(); }
+      else if (e.key.length === 1) e.preventDefault();
+      return;
+    }
+    if (e.key === 'Backspace') { e.preventDefault(); this.backspace(); return; }
+    if (e.key === 'Tab' || e.key === 'Enter') { e.preventDefault(); return; }
+    let ch = null;
+    if (settings.map && LAYOUT[e.code]) ch = mapKey(e);
+    else if (e.key && e.key.length === 1) ch = e.key;
+    else return;
+    e.preventDefault();
+    this.input(ch, e.code);
+  }
+  input(ch, code) {
+    if (this.done || this.pos >= this.text.length) return;
+    if (!this.t0) { this.t0 = performance.now(); this.o.onStart && this.o.onStart(this); }
+    const exp = this.text[this.pos];
+    const ok = ch === exp || (!CHAR2KEY[exp] && ch !== ' ' && exp !== ' ');
+    this.keys++;
+    recordKey(exp, ok);
+    if (ok) this.goodKeys++; else this.errors++;
+    this.o.onKey && this.o.onKey(code || (CHAR2KEY[ch] && CHAR2KEY[ch].code), ok);
+    if (!ok) {
+      this.errSet.add(this.pos);
+      if (this.o.stop && this.o.stop()) {
+        this.shake(); this.paint(this.pos);
+        this.o.onUpdate && this.o.onUpdate(this);
+        return;
+      }
+    }
+    this.typed[this.pos] = ok ? exp : ch;
+    if (ok) this.goodChars++;
+    this.pos++;
+    this.paint(this.pos - 1); this.paint(this.pos);
+    this.scroll();
+    if (this.pos >= this.text.length) { this.finish(); return; }
+    if (this.o.onNeedMore && this.text.length - this.pos < 80) this.o.onNeedMore(this);
+    this.o.onUpdate && this.o.onUpdate(this);
+  }
+  backspace() {
+    if (this.done || this.pos === 0 || (this.o.stop && this.o.stop())) return;
+    this.pos--;
+    if (this.typed[this.pos] === this.text[this.pos]) this.goodChars--;
+    this.typed.length = this.pos;
+    this.paint(this.pos); this.paint(this.pos + 1);
+    this.scroll();
+    this.o.onUpdate && this.o.onUpdate(this);
+  }
+  finish() {
+    if (this.done) return;
+    this.done = true;
+    this.t1 = performance.now();
+    this.paint(this.pos);
+    this.o.onUpdate && this.o.onUpdate(this);
+    this.o.onDone && this.o.onDone(this);
+  }
+  paint(i) {
+    const s = this.spans[i];
+    if (!s) return;
+    let c = 'ch' + (this.text[i] === ' ' ? ' sp' : '');
+    if (i < this.pos) c += this.typed[i] === this.text[i] ? (this.errSet.has(i) ? ' fix' : ' ok') : ' bad';
+    else if (i === this.pos && !this.done) c += ' cur' + (this.errSet.has(i) ? ' err' : '');
+    s.className = c;
+  }
+  scroll() {
+    const s = this.spans[this.pos] || this.spans[this.pos - 1];
+    if (!s) return;
+    const lh = s.offsetHeight || 40;
+    const lineTop = s.offsetTop;
+    const target = Math.max(0, lineTop - lh * 1.15);
+    if (Math.abs(this.view.scrollTop - target) > 2) this.view.scrollTop = target;
+  }
+  shake() {
+    this.box.classList.remove('shake'); void this.box.offsetWidth; this.box.classList.add('shake');
+  }
+  elapsed() { return this.t0 ? ((this.t1 || performance.now()) - this.t0) : 0; }
+  wpm(ms) { ms = ms ?? this.elapsed(); return ms < 1500 ? 0 : this.goodChars / 5 / (ms / 60000); }
+  acc() { return this.keys ? this.goodKeys / this.keys * 100 : 100; }
+  expected() { return this.done ? null : this.text[this.pos]; }
+  showResult(html) { this.res.innerHTML = html; this.box.classList.add('showing-result'); }
+}
+
+/* =================== Туслах =================== */
+const toastEl = $('#toast');
+let toastT;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 1800); }
+const fmt = n => Math.round(n);
+function addHistory(entry) {
+  progress.history.push(entry);
+  if (progress.history.length > 300) progress.history.splice(0, progress.history.length - 300);
+}
+
+/* =================== Сэдэв ба буулгалт =================== */
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function applyTheme() {
+  document.documentElement.dataset.theme = settings.theme;
+  $('#themeBtn').innerHTML = settings.theme === 'dark' ? SUN : MOON;
+  $('meta[name="theme-color"]').content = settings.theme === 'dark' ? '#0b1f4b' : '#e7ecf6';
+}
+$('#themeBtn').addEventListener('click', () => { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; saveSettings(); applyTheme(); });
+applyTheme();
+const mapToggle = $('#mapToggle');
+mapToggle.checked = settings.map;
+mapToggle.addEventListener('change', () => {
+  settings.map = mapToggle.checked; saveSettings();
+  toast(settings.map ? 'Латин гарын товч монгол үсэг болно' : 'Буулгалт унтарлаа: компьютерийн монгол гарыг ашиглана');
+  refreshHints();
+  refocus();
+});
+
+/* =================== Дасгал =================== */
+const pKb = buildKeyboard($('#pKb'), $('#pHands'), { onPress: code => virtualPress(P.typer, code) });
+const P = { idx: 0, weak: null };
+P.typer = new Typer($('#pBox'), {
+  stop: () => settings.stop,
+  onKey: (code, ok) => flashKey(pKb, code, ok),
+  onUpdate: t => {
+    $('#pWpm').textContent = fmt(t.wpm());
+    $('#pAcc').textContent = fmt(t.acc()) + '%';
+    $('#pErr').textContent = t.errors;
+    $('#pProg').textContent = t.text.length ? fmt(t.pos / t.text.length * 100) + '%' : '0%';
+    const ch = t.expected();
+    highlightNext(pKb, ch);
+    $('#pHint').innerHTML = hintHTML(ch);
+  },
+  onRestart: () => startLesson(P.idx),
+  onEnter: () => { if (P.lastPass && !P.weak && P.idx < LESSONS.length - 1) startLesson(P.idx + 1); else startLesson(P.idx); },
+  onDone: t => lessonDone(t)
+});
+let vShift = false;
+function virtualPress(typer, code) {
+  if (code === 'ShiftLeft' || code === 'ShiftRight') { vShift = !vShift; toast(vShift ? 'Shift идэвхтэй' : 'Shift унтарлаа'); return; }
+  if (code === 'Backspace') { typer.backspace(); return; }
+  if (!LAYOUT[code]) return;
+  const ch = LAYOUT[code][vShift ? 1 : 0];
+  vShift = false;
+  typer.input(ch, code);
+}
+
+const lessonSelect = $('#lessonSelect');
+function fillLessonSelect() {
+  lessonSelect.innerHTML = '';
+  if (P.weak) {
+    const o = document.createElement('option'); o.value = 'weak'; o.textContent = 'Сул үсгийн давтлага: ' + P.weak.letters.join(', ');
+    lessonSelect.appendChild(o);
+  }
+  let group = null, og = null;
+  LESSONS.forEach((L, i) => {
+    if (L.group !== group) { group = L.group; og = document.createElement('optgroup'); og.label = group; lessonSelect.appendChild(og); }
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = (progress.lessons[L.id] ? '✓ ' : '') + L.title;
+    og.appendChild(o);
+  });
+  lessonSelect.value = P.weak ? 'weak' : String(P.idx);
+}
+lessonSelect.addEventListener('change', () => {
+  if (lessonSelect.value === 'weak') return startWeak();
+  P.weak = null; startLesson(+lessonSelect.value);
+});
+$('#prevLesson').addEventListener('click', () => { startLesson(Math.max(0, P.idx - (P.weak ? 0 : 1))); });
+$('#nextLesson').addEventListener('click', () => { startLesson(Math.min(LESSONS.length - 1, P.idx + (P.weak ? 0 : 1))); });
+$('#restartLesson').addEventListener('click', () => { P.weak ? startWeak() : startLesson(P.idx); });
+const stopToggle = $('#stopToggle');
+stopToggle.checked = settings.stop;
+stopToggle.addEventListener('change', () => { settings.stop = stopToggle.checked; saveSettings(); P.weak ? startWeak() : startLesson(P.idx); });
+
+function renderLessonInfo(L) {
+  const box = $('#lessonInfo');
+  if (L.kind === 'letters') {
+    box.innerHTML = '<span>Шинэ үсэг:</span>' + L.newLetters.map(l => {
+      const k = CHAR2KEY[l];
+      return `<span class="chip"><kbd>${l}</kbd>${FINGER_NAME[FINGER[k.code]]} хуруу${settings.map && LATIN[k.code] ? ` <span class="muted">(${LATIN[k.code]})</span>` : ''}</span>`;
+    }).join('');
+  } else if (L.kind === 'weak') {
+    box.innerHTML = `<span>${KIND_DESC.weak}</span>` + L.letters.map(l => `<span class="chip"><kbd>${esc(l)}</kbd>сул үсэг</span>`).join('');
+  } else {
+    box.innerHTML = `<span>${KIND_DESC[L.kind]}</span>`;
+  }
+}
+function startLesson(i) {
+  P.weak = null;
+  P.idx = Math.max(0, Math.min(LESSONS.length - 1, i));
+  settings.lesson = P.idx; saveSettings();
+  const L = LESSONS[P.idx];
+  fillLessonSelect();
+  renderLessonInfo(L);
+  P.typer.load(genLesson(L));
+  P.lastPass = false;
+  refocus();
+}
+function startWeak() {
+  const letters = weakLetters(3).map(w => w.ch).filter(isLetter);
+  if (!letters.length) { toast('Сул үсэг тодорхойлоход өгөгдөл хангалтгүй байна. Эхлээд хэдэн хичээл хий.'); return false; }
+  const pool = DICT.filter(w => letters.some(l => w.includes(l)));
+  const L = { id: 'W', kind: 'weak', letters, textGen: () => { const out = []; for (let i = 0; i < 28; i++) { let w, t = 0; do { w = pick(pool); } while (w === out[out.length - 1] && t++ < 6); out.push(w); } return out.join(' '); } };
+  P.weak = L;
+  fillLessonSelect();
+  renderLessonInfo(L);
+  P.typer.load(genLesson(L));
+  P.lastPass = false;
+  refocus();
+  return true;
+}
+function lessonDone(t) {
+  const ms = t.elapsed(), wpm = t.wpm(ms), acc = t.acc();
+  const pass = acc >= 90;
+  P.lastPass = pass;
+  progress.time += ms;
+  const L = P.weak || LESSONS[P.idx];
+  addHistory({ d: Date.now(), k: 'l', w: +wpm.toFixed(1), a: +acc.toFixed(1), n: P.weak ? 'Сул үсгийн давтлага' : L.title });
+  let newly = false;
+  if (pass && !P.weak) {
+    const prev = progress.lessons[L.id];
+    newly = !prev;
+    progress.lessons[L.id] = { w: Math.max(prev ? prev.w : 0, +wpm.toFixed(1)), a: Math.max(prev ? prev.a : 0, +acc.toFixed(1)), n: (prev ? prev.n : 0) + 1 };
+  }
+  saveProgress();
+  fillLessonSelect();
+  const hasNext = !P.weak && P.idx < LESSONS.length - 1;
+  const title = pass ? (P.weak ? 'Давтлага дууслаа' : 'Хичээл дууслаа') : 'Зөв бичилт 90%-иас доош байна';
+  const msg = pass
+    ? (newly && hasNext ? 'Дараагийн хичээл рүү шилжиж болно.' : 'Хурдаа нэмэхийн тулд дахин давтаж болно.')
+    : 'Хичээл дуусгахын тулд 90%-иас дээш зөв бичих хэрэгтэй. Хурдаа бага зэрэг сааруулаад дахин оролдоорой.';
+  t.showResult(`<div class="res-card ${pass ? 'pass' : 'fail'}">
+    <h3>${title}</h3>
+    <div class="res-nums">
+      <div><b>${fmt(wpm)}</b><span>үг/мин</span></div>
+      <div><b>${acc.toFixed(1)}%</b><span>зөв</span></div>
+      <div><b>${t.errors}</b><span>алдаа</span></div>
+      <div><b>${(ms / 1000).toFixed(0)} с</b><span>хугацаа</span></div>
+    </div>
+    <p>${msg}</p>
+    <div class="res-btns">
+      <button class="btn" data-act="again">Дахин хийх (Esc)</button>
+      ${pass && hasNext ? '<button class="btn primary" data-act="next">Дараагийн хичээл (Enter)</button>' : ''}
+    </div></div>`);
+  highlightNext(pKb, null);
+  $('#pHint').innerHTML = '';
+  P.typer.focus();
+}
+$('#pBox .result').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  if (b.dataset.act === 'next') startLesson(P.idx + 1);
+  else P.weak ? startWeak() : startLesson(P.idx);
+});
+
+/* =================== Хурдны тест =================== */
+const tKb = buildKeyboard($('#tKb'), $('#tHands'), { onPress: code => virtualPress(T.typer, code) });
+const T = { timer: null };
+function normalizeText(s) {
+  return s.replace(/[“”„«»]/g, '"').replace(/[‘’]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/\s+/g, ' ').trim();
+}
+function testChunk() {
+  if (settings.src === 'words') { const out = []; for (let i = 0; i < 60; i++) { let w; do { w = pick(COMMON); } while (w === out[out.length - 1]); out.push(w); } return out.join(' '); }
+  if (settings.src === 'texts') return shuffle(TEXTS).join(' ');
+  return normalizeText(settings.custom);
+}
+T.typer = new Typer($('#tBox'), {
+  stop: () => false,
+  onKey: (code, ok) => settings.testHint && flashKey(tKb, code, ok),
+  onStart: () => { clearInterval(T.timer); T.timer = setInterval(testTick, 100); },
+  onNeedMore: t => { const c = testChunk(); if (c) t.extend(' ' + c); },
+  onUpdate: t => { testStats(t); const ch = t.expected(); highlightNext(tKb, settings.testHint ? ch : null); $('#tHint').innerHTML = settings.testHint ? hintHTML(ch) : ''; },
+  onRestart: () => startTest(),
+  onEnter: () => startTest(),
+  onDone: t => testDone(t)
+});
+function testStats(t) {
+  const dur = settings.dur * 1000;
+  const el = Math.min(t.elapsed(), dur);
+  const rem = Math.max(0, dur - el);
+  const s = Math.ceil(rem / 1000);
+  $('#tTime').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  $('#tWpm').textContent = fmt(t.wpm(el));
+  $('#tAcc').textContent = fmt(t.acc()) + '%';
+  $('#tErr').textContent = t.errors;
+}
+function testTick() {
+  const t = T.typer;
+  if (t.done) { clearInterval(T.timer); return; }
+  if (t.elapsed() >= settings.dur * 1000) { t.finish(); return; }
+  testStats(t);
+}
+function startTest() {
+  clearInterval(T.timer);
+  if (settings.src === 'custom' && !normalizeText(settings.custom)) {
+    T.typer.load('');
+    T.typer.showResult('<div class="res-card"><h3>Өөрийн текстээ оруулна уу</h3><p>Дээрх талбарт текстээ бичих эсвэл буулгаад «Шинээр эхлэх» товч дарна.</p></div>');
+    testStats(T.typer);
+    $('#customText').focus();
+    return;
+  }
+  T.typer.load(testChunk());
+  testStats(T.typer);
+  refocus();
+}
+function testDone(t) {
+  clearInterval(T.timer);
+  const dur = settings.dur * 1000;
+  const ms = Math.min(t.elapsed(), dur);
+  const wpm = t.wpm(ms), acc = t.acc();
+  testStats(t);
+  progress.time += ms;
+  const prevBest = Math.max(0, ...progress.history.filter(h => h.k === 't' && h.s === settings.dur).map(h => h.w));
+  addHistory({ d: Date.now(), k: 't', w: +wpm.toFixed(1), a: +acc.toFixed(1), s: settings.dur, n: 'Тест ' + durLabel(settings.dur) });
+  saveProgress();
+  const best = wpm > prevBest;
+  t.showResult(`<div class="res-card">
+    <h3>${best && prevBest > 0 ? 'Шинэ дээд амжилт!' : 'Тест дууслаа'}</h3>
+    <div class="res-nums">
+      <div><b>${fmt(wpm)}</b><span>үг/мин</span></div>
+      <div><b>${acc.toFixed(1)}%</b><span>зөв</span></div>
+      <div><b>${t.errors}</b><span>алдаа</span></div>
+      <div><b>${t.goodChars}</b><span>зөв тэмдэгт</span></div>
+    </div>
+    <p>${durLabel(settings.dur)} тест. ${prevBest > 0 ? 'Өмнөх шилдэг: ' + fmt(prevBest) + ' үг/мин.' : 'Энэ хугацааны анхны тест.'}</p>
+    <div class="res-btns"><button class="btn primary" data-act="again">Дахин эхлэх (Enter)</button></div></div>`);
+  highlightNext(tKb, null);
+  $('#tHint').innerHTML = '';
+  t.focus();
+}
+$('#tBox .result').addEventListener('click', e => { if (e.target.closest('button[data-act]')) startTest(); });
+const durLabel = s => s < 60 ? s + ' секундын' : (s / 60) + ' минутын';
+function segInit(el, key, onChange) {
+  const sync = () => $$('button', el).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v) === String(settings[key])));
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    settings[key] = key === 'dur' ? +b.dataset.v : b.dataset.v; saveSettings(); sync(); onChange && onChange();
+  });
+  sync();
+}
+segInit($('#durSeg'), 'dur', startTest);
+segInit($('#srcSeg'), 'src', () => { $('#customArea').classList.toggle('show', settings.src === 'custom'); startTest(); });
+$('#customArea').classList.toggle('show', settings.src === 'custom');
+const customText = $('#customText');
+customText.value = settings.custom;
+customText.addEventListener('input', () => { settings.custom = customText.value; saveSettings(); });
+$('#restartTest').addEventListener('click', startTest);
+const testHintToggle = $('#testHintToggle');
+testHintToggle.checked = settings.testHint;
+testHintToggle.addEventListener('change', () => { settings.testHint = testHintToggle.checked; saveSettings(); T.typer.o.onUpdate(T.typer); refocus(); });
+
+/* =================== Чөлөөт бичих =================== */
+const freeText = $('#freeText');
+freeText.value = LS.get('ah_free', '');
+let saveT;
+function freeCounts() {
+  const v = freeText.value;
+  $('#fWords').textContent = v.trim() ? v.trim().split(/\s+/).length : 0;
+  $('#fChars').textContent = [...v].length;
+}
+function freeSave() {
+  LS.set('ah_free', freeText.value);
+  const d = new Date();
+  $('#fSaved').textContent = 'Хадгалсан ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+freeText.addEventListener('input', () => { freeCounts(); clearTimeout(saveT); saveT = setTimeout(freeSave, 300); });
+window.addEventListener('pagehide', () => { LS.set('ah_free', freeText.value); saveProgress(); });
+function insertText(ta, s) {
+  ta.focus();
+  let ok = false;
+  try { ok = document.execCommand('insertText', false, s); } catch (e) {}
+  if (!ok) { ta.setRangeText(s, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); }
+}
+freeText.addEventListener('keydown', e => {
+  if (!settings.map || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  if (!LAYOUT[e.code] || e.code === 'Space') return;
+  e.preventDefault();
+  insertText(freeText, mapKey(e));
+});
+$$('[data-ins]').forEach(b => {
+  b.addEventListener('mousedown', e => e.preventDefault());
+  b.addEventListener('click', () => insertText(freeText, b.dataset.ins));
+});
+function applyFs() { freeText.style.fontSize = settings.fs + 'px'; $('#fsVal').textContent = settings.fs; }
+$('#fsDown').addEventListener('click', () => { settings.fs = Math.max(14, settings.fs - 2); saveSettings(); applyFs(); });
+$('#fsUp').addEventListener('click', () => { settings.fs = Math.min(44, settings.fs + 2); saveSettings(); applyFs(); });
+applyFs();
+const undoBtn = $('#undoBtn');
+undoBtn.disabled = LS.get('ah_free_undo', null) == null;
+$('#clearBtn').addEventListener('click', () => {
+  if (!freeText.value) { toast('Цэвэрлэх текст алга'); return; }
+  LS.set('ah_free_undo', freeText.value);
+  freeText.value = ''; freeCounts(); freeSave();
+  undoBtn.disabled = false;
+  toast('Цэвэрлэлээ. «Буцаах» дарж сэргээнэ.');
+});
+undoBtn.addEventListener('click', () => {
+  const u = LS.get('ah_free_undo', null);
+  if (u == null) return;
+  freeText.value = u; LS.del('ah_free_undo'); undoBtn.disabled = true;
+  freeCounts(); freeSave(); toast('Текстийг сэргээлээ');
+});
+$('#copyBtn').addEventListener('click', async () => {
+  const v = freeText.value;
+  if (!v) { toast('Хуулах текст алга'); return; }
+  try { await navigator.clipboard.writeText(v); toast('Хуулсан'); }
+  catch (e) { freeText.select(); const ok = document.execCommand('copy'); toast(ok ? 'Хуулсан' : 'Хуулж чадсангүй. Ctrl+C дарна уу.'); }
+});
+$('#dlBtn').addEventListener('click', () => {
+  const blob = new Blob([freeText.value], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'bichver.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+freeCounts();
+
+/* =================== Явц =================== */
+function weakLetters(n) {
+  return Object.entries(progress.keys)
+    .map(([ch, [h, m]]) => ({ ch, h, m, total: h + m, rate: m / (h + m) }))
+    .filter(x => x.total >= 8 && x.m > 0)
+    .sort((a, b) => b.rate - a.rate || b.m - a.m)
+    .slice(0, n);
+}
+function renderProgress() {
+  const doneCount = LESSONS.filter(L => progress.lessons[L.id]).length;
+  $('#sDone').textContent = doneCount + '/' + LESSONS.length;
+  const hist = progress.history;
+  $('#sBest').textContent = hist.length ? fmt(Math.max(...hist.map(h => h.w))) : 0;
+  const last = hist.slice(-10);
+  $('#sAcc').textContent = last.length ? fmt(last.reduce((s, h) => s + h.a, 0) / last.length) + '%' : '–';
+  const mins = Math.round(progress.time / 60000);
+  $('#sTime').textContent = mins >= 60 ? Math.floor(mins / 60) + ' цаг ' + (mins % 60) + ' мин' : mins + ' мин';
+  renderChart();
+  const weak = weakLetters(8);
+  const wl = $('#weakList');
+  if (!weak.length) wl.innerHTML = '<div class="empty">Одоогоор алдаа хангалттай бүртгэгдээгүй байна. Хэдэн хичээл хийсний дараа энд гарна.</div>';
+  else wl.innerHTML = weak.map(w => `<div class="weak-row"><kbd class="${w.ch === ' ' ? 'wide' : ''}">${w.ch === ' ' ? 'зай' : esc(w.ch)}</kbd><div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, w.rate * 100).toFixed(0)}%"></div></div><small>${(w.rate * 100).toFixed(0)}% алдаа</small></div>`).join('');
+  $('#weakBtn').disabled = !weak.some(w => isLetter(w.ch));
+  $('#lessonGrid').innerHTML = LESSONS.map((L, i) => {
+    const p = progress.lessons[L.id];
+    return `<button class="lesson-tile ${p ? 'done' : ''}" data-i="${i}"><b>${p ? '✓ ' : ''}${esc(L.title)}</b><small>${p ? fmt(p.w) + ' үг/мин, ' + fmt(p.a) + '%' : 'Хийгээгүй'}</small></button>`;
+  }).join('');
+}
+function renderChart() {
+  const data = progress.history.slice(-40);
+  const box = $('#chart');
+  if (data.length < 1) { box.innerHTML = '<div class="empty">Хичээл эсвэл хурдны тест хийхэд таны хурд энд график болж харагдана.</div>'; return; }
+  const W = 640, H = 230, pl = 36, pr = 12, pt = 12, pb = 28;
+  const maxV = Math.max(20, Math.ceil(Math.max(...data.map(d => d.w)) / 10) * 10);
+  const x = i => pl + (data.length === 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (data.length - 1));
+  const y = v => pt + (H - pt - pb) * (1 - v / maxV);
+  const css = getComputedStyle(document.documentElement);
+  const grid = css.getPropertyValue('--line').trim(), soft = css.getPropertyValue('--ink-soft').trim(), gold = css.getPropertyValue('--gold').trim();
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Сүүлийн ${data.length} дасгалын хурд">`;
+  for (let v = 0; v <= maxV; v += maxV / 4) {
+    s += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="${grid}" stroke-width="1"/>`;
+    s += `<text x="${pl - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="${soft}">${fmt(v)}</text>`;
+  }
+  s += `<polyline fill="none" stroke="${soft}" stroke-width="1.5" stroke-opacity=".6" points="${data.map((d, i) => x(i) + ',' + y(d.w)).join(' ')}"/>`;
+  data.forEach((d, i) => {
+    const dt = new Date(d.d);
+    const label = `${dt.getMonth() + 1}/${dt.getDate()} ${d.n}: ${fmt(d.w)} үг/мин, ${fmt(d.a)}% зөв`;
+    s += `<circle cx="${x(i)}" cy="${y(d.w)}" r="4.5" fill="${d.k === 't' ? gold : '#8fc1f5'}"><title>${esc(label)}</title></circle>`;
+  });
+  const d0 = new Date(data[0].d), d1 = new Date(data[data.length - 1].d);
+  s += `<text x="${pl}" y="${H - 8}" font-size="11" fill="${soft}">${d0.getMonth() + 1}/${d0.getDate()}</text>`;
+  s += `<text x="${W - pr}" y="${H - 8}" font-size="11" text-anchor="end" fill="${soft}">${d1.getMonth() + 1}/${d1.getDate()}</text>`;
+  box.innerHTML = s + '</svg>';
+}
+$('#lessonGrid').addEventListener('click', e => {
+  const b = e.target.closest('.lesson-tile'); if (!b) return;
+  go('practice'); startLesson(+b.dataset.i);
+});
+$('#weakBtn').addEventListener('click', () => { go('practice'); startWeak(); });
+$('#resetBtn').addEventListener('click', () => {
+  if (!confirm('Бүх хичээлийн явц, график, алдааны бүртгэлийг устгах уу? Энэ үйлдлийг буцаах боломжгүй. Чөлөөт бичих текст хэвээр үлдэнэ.')) return;
+  progress.lessons = {}; progress.history = []; progress.keys = {}; progress.time = 0;
+  saveProgress(); renderProgress(); fillLessonSelect(); toast('Явцыг устгалаа');
+});
+
+/* =================== Заавар =================== */
+const gKb = buildKeyboard($('#gKb'), $('#gHands'));
+{
+  const order = ['lp', 'lr', 'lm', 'li', 'ri', 'rm', 'rr', 'rp', 'th'];
+  const rows = order.map(f => {
+    const codes = Object.keys(FINGER).filter(c => FINGER[c] === f && LAYOUT[c]);
+    const chars = codes.map(c => c === 'Space' ? 'зай' : LAYOUT[c][0]).join(' ');
+    const name = FINGER_NAME[f];
+    return `<tr><td><span class="swatch f-${f}"></span>${name[0].toUpperCase() + name.slice(1)} хуруу</td><td class="keys">${esc(chars)}</td></tr>`;
+  });
+  $('#fingerTable').innerHTML = '<tr><th>Хуруу</th><th>Товч</th></tr>' + rows.join('');
+}
+
+/* =================== Чиглүүлэлт =================== */
+const HASH = { practice: 'dasgal', test: 'test', free: 'chuluut', progress: 'yavts', guide: 'zaavar' };
+const HASH_R = Object.fromEntries(Object.entries(HASH).map(([a, b]) => [b, a]));
+let current = 'practice';
+function go(view, fromHash) {
+  if (!HASH[view]) view = 'practice';
+  current = view;
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+  $$('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === view)));
+  if (!fromHash && location.hash !== '#' + HASH[view]) history.replaceState(null, '', '#' + HASH[view]);
+  if (view === 'progress') renderProgress();
+  if (view === 'free') setTimeout(() => freeText.focus(), 0);
+  refocus();
+}
+$$('nav.tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+window.addEventListener('hashchange', () => go(HASH_R[location.hash.slice(1)] || 'practice', true));
+function activeTyper() { return current === 'practice' ? P.typer : current === 'test' ? T.typer : null; }
+function refocus() {
+  const t = activeTyper();
+  if (t && !matchMedia('(hover: none)').matches) setTimeout(() => t.focus(), 0);
+}
+function refreshHints() {
+  P.typer.o.onUpdate(P.typer); T.typer.o.onUpdate(T.typer);
+  if (!P.weak) renderLessonInfo(LESSONS[P.idx]); else renderLessonInfo(P.weak);
+}
+document.addEventListener('keydown', e => {
+  const t = activeTyper();
+  if (!t) return;
+  const tg = e.target;
+  if (tg && tg.matches && tg.matches('input, textarea, select, [contenteditable="true"]')) return;
+  if (tg && tg.matches && tg.matches('button, a') && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key.length !== 1 && !['Backspace', 'Escape', 'Enter'].includes(e.key)) return;
+  t.focus();
+  t.keydown(e);
+});
+
+/* =================== Эхлүүлэх =================== */
+{
+  let start = settings.lesson;
+  if (start == null) { start = LESSONS.findIndex(L => !progress.lessons[L.id]); if (start < 0) start = 0; }
+  startLesson(start);
+  startTest();
+  go(HASH_R[location.hash.slice(1)] || 'practice', true);
+}
+})();
+</script>
+</body>
+</html>
