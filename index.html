@@ -44,6 +44,7 @@ button{cursor:pointer}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:auto}
+[hidden]{display:none!important}
 .heart{width:26px;height:26px;display:block;flex:none}
 .locked .top,.locked main,.locked footer{display:none}
 .login{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px}
@@ -409,10 +410,10 @@ footer{border-top:1px solid var(--line);color:var(--ink-faint);font-size:.88rem;
       <div class="lesson-grid" id="lessonGrid"></div>
     </div>
     <div class="panel">
-      <h3>Сессүүд</h3>
+      <h3>Оролдлогууд</h3>
       <p class="muted" id="sessNote" style="margin-top:0"></p>
       <div id="sessList"></div>
-      <div style="margin-top:12px"><button class="btn primary" id="newSessBtn" hidden>Шинэ сесс эхлүүлэх</button></div>
+      <div style="margin-top:12px"><button class="btn primary" id="newSessBtn" hidden>Шинэ оролдлого эхлүүлэх</button></div>
     </div>
     <button class="btn" id="resetBtn">Явцыг бүхэлд нь устгах</button>
   </section>
@@ -1179,7 +1180,7 @@ function newSession() {
   P.weak = null;
   if (current !== 'practice') go('practice');
   startLesson(0);
-  toast(`${progress.sessions.length + 1}-р сесс эхэллээ. Амжилт!`);
+  toast(`${progress.sessions.length + 1}-р оролдлого эхэллээ. Амжилт!`);
 }
 function lessonDone(t) {
   const ms = t.elapsed(), wpm = t.wpm(ms), acc = t.acc();
@@ -1204,12 +1205,12 @@ function lessonDone(t) {
     t.showResult(`<div class="res-card pass">
       <h3>Бүх ${LESSONS.length} хичээл дууслаа!</h3>
       <div class="res-nums">
-        <div><b>${rec.n}</b><span>сесс</span></div>
+        <div><b>${rec.n}</b><span>оролдлого</span></div>
         <div><b>${fmt(rec.w)}</b><span>дундаж үг/мин</span></div>
         <div><b>${fmt(rec.a)}%</b><span>дундаж зөв</span></div>
       </div>
-      <p>${rec.n}-р сесс хадгалагдлаа. Дараагийн сесс 1-р хичээлээс шинээр эхэлнэ.</p>
-      <div class="res-btns"><button class="btn primary" data-act="newsession">Шинэ сесс эхлүүлэх (Enter)</button></div></div>`);
+      <p>${rec.n}-р оролдлого хадгалагдлаа. Дараагийн оролдлого 1-р хичээлээс шинээр эхэлнэ.</p>
+      <div class="res-btns"><button class="btn primary" data-act="newsession">Шинэ оролдлого эхлүүлэх (Enter)</button></div></div>`);
     highlightNext(pKb, null); $('#pHint').innerHTML = ''; P.typer.focus();
     return;
   }
@@ -1418,16 +1419,16 @@ function renderProgress() {
   const doneCount = LESSONS.filter(L => progress.lessons[L.id]).length;
   $('#sDone').textContent = doneCount + '/' + LESSONS.length;
   const curN = progress.sessions.length + (progress.archived ? 0 : 1);
-  $('#sDoneL').textContent = progress.archived ? 'дууссан хичээл' : `дууссан хичээл, ${curN}-р сесс`;
+  $('#sDoneL').textContent = progress.archived ? 'дууссан хичээл' : `дууссан хичээл, ${curN}-р оролдлого`;
   $('#sessNote').textContent = progress.archived
-    ? `${progress.sessions.length}-р сесс дууслаа. Шинэ сесс эхлүүлэхэд бүх хичээл 0-ээс эхэлнэ.`
-    : `Одоо ${curN}-р сесс явагдаж байна. ${LESSONS.length} хичээл бүгд дуусахад сесс хадгалагдаж, дараагийн сесс 0-ээс эхэлнэ.`;
+    ? `${progress.sessions.length}-р оролдлого дууслаа. Шинэ оролдлого эхлүүлэхэд бүх хичээл 0-ээс эхэлнэ.`
+    : `Одоо ${curN}-р оролдлого явагдаж байна. ${LESSONS.length} хичээл бүгд дуусахад оролдлого хадгалагдаж, дараагийн оролдлого 0-ээс эхэлнэ.`;
   $('#newSessBtn').hidden = !progress.archived;
   const dfmt = ms => { const d = new Date(ms); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); };
   $('#sessList').innerHTML = progress.sessions.length
-    ? '<table class="ftable"><tr><th>Сесс</th><th>Огноо</th><th>Дундаж хурд</th><th>Дундаж зөв</th><th>Шилдэг</th><th>Хугацаа</th></tr>' +
-      progress.sessions.slice().reverse().map(x => `<tr><td>${x.n}-р сесс</td><td>${dfmt(x.start)} – ${dfmt(x.end)}</td><td>${fmt(x.w)} үг/мин</td><td>${fmt(x.a)}%</td><td>${fmt(x.best)}</td><td>${Math.round(x.time / 60000)} мин</td></tr>`).join('') + '</table>'
-    : '<div class="empty">Дууссан сесс одоогоор алга.</div>';
+    ? '<table class="ftable"><tr><th>Оролдлого</th><th>Огноо</th><th>Дундаж хурд</th><th>Дундаж зөв</th><th>Шилдэг</th><th>Хугацаа</th></tr>' +
+      progress.sessions.slice().reverse().map(x => `<tr><td>${x.n}-р оролдлого</td><td>${dfmt(x.start)} – ${dfmt(x.end)}</td><td>${fmt(x.w)} үг/мин</td><td>${fmt(x.a)}%</td><td>${fmt(x.best)}</td><td>${Math.round(x.time / 60000)} мин</td></tr>`).join('') + '</table>'
+    : '<div class="empty">Дууссан оролдлого одоогоор алга.</div>';
   const hist = progress.history;
   $('#sBest').textContent = hist.length ? fmt(Math.max(...hist.map(h => h.w))) : 0;
   const last = hist.slice(-10);
@@ -1484,7 +1485,7 @@ $('#logoutBtn').addEventListener('click', () => {
 });
 $('#weakBtn').addEventListener('click', () => { go('practice'); startWeak(); });
 $('#resetBtn').addEventListener('click', () => {
-  if (!confirm('Бүх хичээлийн явц, сессүүд, график, алдааны бүртгэл, хайрын дасгалын тоог устгах уу? Энэ үйлдлийг буцаах боломжгүй. Чөлөөт бичих текст хэвээр үлдэнэ.')) return;
+  if (!confirm('Бүх хичээлийн явц, оролдлогууд, график, алдааны бүртгэл, хайрын дасгалын тоог устгах уу? Энэ үйлдлийг буцаах боломжгүй. Чөлөөт бичих текст хэвээр үлдэнэ.')) return;
   Object.assign(progress, { lessons: {}, history: [], keys: {}, time: 0, sessions: [], sessionStart: null, sessionTime0: 0, archived: false, love: 0, lessonId: null });
   LS.del(K('session')); $('#lTotal').textContent = 0;
   saveProgress(); renderProgress(); fillLessonSelect(); toast('Явцыг устгалаа');
